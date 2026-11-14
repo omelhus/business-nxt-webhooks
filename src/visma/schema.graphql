@@ -17250,6 +17250,12 @@ type Associate {
   """ChPvn/21214 (as enumeration)"""
   changedByProvenanceAsEnum: ProvenanceDomain
 
+  """[M] -/22368"""
+  hasMemo: Byte
+
+  """[M] -/22418"""
+  memo: String
+
   """ChDt/4127 + ChTmms/14514 (datetime value)"""
   changedDateTime: DateTime
 
@@ -39820,6 +39826,9 @@ type AssociateConnectionAggregate {
   """ChPvn/21214"""
   changedByProvenance: Int
 
+  """[M] -/22368"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -40495,6 +40504,12 @@ type Associate_CountConnectionAggregate {
   """ChPvn/21214"""
   changedByProvenance: Int
 
+  """[M] -/22368"""
+  hasMemo: Int
+
+  """[M] -/22418"""
+  memo: Int
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -41007,6 +41022,9 @@ type AssociateWithDateTimeConnectionAggregate {
 
   """ChPvn/21214"""
   changedByProvenance: Int
+
+  """[M] -/22368"""
+  hasMemo: Byte
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -76714,6 +76732,12 @@ input Associate_GroupByType {
   """ChPvn/21214"""
   changedByProvenance: GroupingKind
 
+  """[M] -/22368"""
+  hasMemo: GroupingKind
+
+  """[M] -/22418"""
+  memo: GroupingKind
+
   """ChDt/4127 + ChTmms/14514 (datetime value)"""
   changedDateTime: GroupingKind
 
@@ -77368,6 +77392,12 @@ input OrgUnit1_GroupByType {
   """ChPvn/21390"""
   changedByProvenance: GroupingKind
 
+  """[M] -/22336"""
+  memo: GroupingKind
+
+  """[M] -/22385"""
+  hasMemo: GroupingKind
+
   """ChDt/663 + ChTm/664 (datetime value)"""
   changedDateTime: GroupingKind
 
@@ -77857,6 +77887,12 @@ input OrgUnit2_GroupByType {
   """ChPvn/21392"""
   changedByProvenance: GroupingKind
 
+  """[M] -/22337"""
+  memo: GroupingKind
+
+  """[M] -/22386"""
+  hasMemo: GroupingKind
+
   """ChDt/692 + ChTm/693 (datetime value)"""
   changedDateTime: GroupingKind
 
@@ -78222,6 +78258,12 @@ input OrgUnit3_GroupByType {
 
   """ChPvn/21394"""
   changedByProvenance: GroupingKind
+
+  """[M] -/22338"""
+  memo: GroupingKind
+
+  """[M] -/22387"""
+  hasMemo: GroupingKind
 
   """ChDt/721 + ChTm/722 (datetime value)"""
   changedDateTime: GroupingKind
@@ -78589,6 +78631,12 @@ input OrgUnit4_GroupByType {
   """ChPvn/21396"""
   changedByProvenance: GroupingKind
 
+  """[M] -/22339"""
+  memo: GroupingKind
+
+  """[M] -/22388"""
+  hasMemo: GroupingKind
+
   """ChDt/750 + ChTm/751 (datetime value)"""
   changedDateTime: GroupingKind
 
@@ -78954,6 +79002,12 @@ input OrgUnit5_GroupByType {
 
   """ChPvn/21398"""
   changedByProvenance: GroupingKind
+
+  """[M] -/22340"""
+  memo: GroupingKind
+
+  """[M] -/22389"""
+  hasMemo: GroupingKind
 
   """ChDt/779 + ChTm/780 (datetime value)"""
   changedDateTime: GroupingKind
@@ -79321,6 +79375,12 @@ input OrgUnit6_GroupByType {
   """ChPvn/21400"""
   changedByProvenance: GroupingKind
 
+  """[M] -/22341"""
+  memo: GroupingKind
+
+  """[M] -/22390"""
+  hasMemo: GroupingKind
+
   """ChDt/808 + ChTm/809 (datetime value)"""
   changedDateTime: GroupingKind
 
@@ -79686,6 +79746,12 @@ input OrgUnit7_GroupByType {
 
   """ChPvn/21402"""
   changedByProvenance: GroupingKind
+
+  """[M] -/22342"""
+  memo: GroupingKind
+
+  """[M] -/22391"""
+  hasMemo: GroupingKind
 
   """ChDt/10088 + ChTm/10089 (datetime value)"""
   changedDateTime: GroupingKind
@@ -80053,6 +80119,12 @@ input OrgUnit8_GroupByType {
   """ChPvn/21404"""
   changedByProvenance: GroupingKind
 
+  """[M] -/22343"""
+  memo: GroupingKind
+
+  """[M] -/22392"""
+  hasMemo: GroupingKind
+
   """ChDt/10163 + ChTm/10164 (datetime value)"""
   changedDateTime: GroupingKind
 
@@ -80418,6 +80490,12 @@ input OrgUnit9_GroupByType {
 
   """ChPvn/21406"""
   changedByProvenance: GroupingKind
+
+  """[M] -/22344"""
+  memo: GroupingKind
+
+  """[M] -/22393"""
+  hasMemo: GroupingKind
 
   """ChDt/10238 + ChTm/10239 (datetime value)"""
   changedDateTime: GroupingKind
@@ -80785,6 +80863,12 @@ input OrgUnit10_GroupByType {
   """ChPvn/21408"""
   changedByProvenance: GroupingKind
 
+  """[M] -/22345"""
+  memo: GroupingKind
+
+  """[M] -/22394"""
+  hasMemo: GroupingKind
+
   """ChDt/10313 + ChTm/10314 (datetime value)"""
   changedDateTime: GroupingKind
 
@@ -81151,6 +81235,12 @@ input OrgUnit11_GroupByType {
   """ChPvn/21410"""
   changedByProvenance: GroupingKind
 
+  """[M] -/22346"""
+  memo: GroupingKind
+
+  """[M] -/22395"""
+  hasMemo: GroupingKind
+
   """ChDt/10388 + ChTm/10389 (datetime value)"""
   changedDateTime: GroupingKind
 
@@ -81516,6 +81606,12 @@ input OrgUnit12_GroupByType {
 
   """ChPvn/21412"""
   changedByProvenance: GroupingKind
+
+  """[M] -/22347"""
+  memo: GroupingKind
+
+  """[M] -/22396"""
+  hasMemo: GroupingKind
 
   """ChDt/10463 + ChTm/10464 (datetime value)"""
   changedDateTime: GroupingKind
@@ -82287,6 +82383,12 @@ input GeneralLedgerAccount_GroupByType {
 
   """ChPvn/21276"""
   changedByProvenance: GroupingKind
+
+  """[M] -/22328"""
+  memo: GroupingKind
+
+  """[M] -/22377"""
+  hasMemo: GroupingKind
 
   """ChDt/1504 + ChTm/1505 (datetime value)"""
   changedDateTime: GroupingKind
@@ -83305,6 +83407,12 @@ input Product_GroupByType {
   """StProdUn/21821"""
   defaultProductionUnit: GroupingKind
 
+  """[M] -/22348"""
+  memo: GroupingKind
+
+  """[M] -/22397"""
+  hasMemo: GroupingKind
+
   """ChDt/2603 + ChTmms/16616 (datetime value)"""
   changedDateTime: GroupingKind
 
@@ -84052,6 +84160,12 @@ input StockBalance_GroupByType {
   """ChPvn/21462"""
   changedByProvenance: GroupingKind
 
+  """[M] -/22352"""
+  memo: GroupingKind
+
+  """[M] -/22401"""
+  hasMemo: GroupingKind
+
   """ChDt/2794 + ChTm/2795 (datetime value)"""
   changedDateTime: GroupingKind
 
@@ -84471,6 +84585,12 @@ input ProductCategory_GroupByType {
 
   """ChPvn/21444"""
   changedByProvenance: GroupingKind
+
+  """[M] -/22351"""
+  memo: GroupingKind
+
+  """[M] -/22400"""
+  hasMemo: GroupingKind
 
   """ChDt/8459 + ChTm/8460 (datetime value)"""
   changedDateTime: GroupingKind
@@ -85623,6 +85743,12 @@ input Order_GroupByType {
 
   """SumDtyFr/22026"""
   sumDutyFreeAmount: GroupingKind
+
+  """[M] -/22354"""
+  memo: GroupingKind
+
+  """[M] -/22403"""
+  hasMemo: GroupingKind
 
   """ChDt/2945 + ChTmms/14519 (datetime value)"""
   changedDateTime: GroupingKind
@@ -86899,6 +87025,12 @@ input OrderLine_GroupByType {
   """ProdAltNo/22075"""
   productAlternativeNo: GroupingKind
 
+  """[M] -/22355"""
+  memo: GroupingKind
+
+  """[M] -/22404"""
+  hasMemo: GroupingKind
+
   """ChDt/3029 + ChTmms/14522 (datetime value)"""
   changedDateTime: GroupingKind
 
@@ -87904,6 +88036,12 @@ input Resource_GroupByType {
   """ChPvn/21346"""
   changedByProvenance: GroupingKind
 
+  """[M] -/22333"""
+  memo: GroupingKind
+
+  """[M] -/22382"""
+  hasMemo: GroupingKind
+
   """ChDt/3828 + ChTmms/14518 (datetime value)"""
   changedDateTime: GroupingKind
 
@@ -88329,6 +88467,12 @@ input CapitalAsset_GroupByType {
 
   """ChPvn/21328"""
   changedByProvenance: GroupingKind
+
+  """[M] -/22330"""
+  memo: GroupingKind
+
+  """[M] -/22379"""
+  hasMemo: GroupingKind
 
   """ChDt/5409 + ChTm/5410 (datetime value)"""
   changedDateTime: GroupingKind
@@ -89946,6 +90090,12 @@ input Shipment_GroupByType {
 
   """[S(8)] DdsVerNo/21818"""
   ddsVerificationNumber: GroupingKind
+
+  """[M] -/22353"""
+  memo: GroupingKind
+
+  """[M] -/22402"""
+  hasMemo: GroupingKind
 
   """ChDt/2840 + ChTm/2841 (datetime value)"""
   changedDateTime: GroupingKind
@@ -93479,6 +93629,12 @@ input GeneralLedgerTransaction_GroupByType {
 
   """ChPvn/21280"""
   changedByProvenance: GroupingKind
+
+  """[M] -/22329"""
+  memo: GroupingKind
+
+  """[M] -/22378"""
+  hasMemo: GroupingKind
 
   """ChDt/1573 + ChTm/1574 (datetime value)"""
   changedDateTime: GroupingKind
@@ -97722,6 +97878,12 @@ input UpdatedVoucher_GroupByType {
   """IcPstAltNo/22101"""
   intercompanyPostingAlternativeNo: GroupingKind
 
+  """[M] -/22362"""
+  memo: GroupingKind
+
+  """[M] -/22411"""
+  hasMemo: GroupingKind
+
   """ChDt/1021 + ChTm/1022 (datetime value)"""
   changedDateTime: GroupingKind
 
@@ -98728,6 +98890,12 @@ input SupplierTransaction_GroupByType {
 
   """ChPvn/21250"""
   changedByProvenance: GroupingKind
+
+  """[M] -/22327"""
+  memo: GroupingKind
+
+  """[M] -/22376"""
+  hasMemo: GroupingKind
 
   """ChDt/1412 + ChTm/1413 (datetime value)"""
   changedDateTime: GroupingKind
@@ -100097,6 +100265,12 @@ input ProductTransaction_GroupByType {
   """[S(8)] DdsVerNo/21810"""
   ddsVerificationNumber: GroupingKind
 
+  """[M] -/22356"""
+  memo: GroupingKind
+
+  """[M] -/22405"""
+  hasMemo: GroupingKind
+
   """ChDt/3398 + ChTm/3399 (datetime value)"""
   changedDateTime: GroupingKind
 
@@ -100516,6 +100690,12 @@ input DeliveryAlternative_GroupByType {
 
   """ChPvn/21432"""
   changedByProvenance: GroupingKind
+
+  """[M] -/22350"""
+  memo: GroupingKind
+
+  """[M] -/22399"""
+  hasMemo: GroupingKind
 
   """ChDt/2625 + ChTm/2626 (datetime value)"""
   changedDateTime: GroupingKind
@@ -101572,6 +101752,12 @@ input CustomerTransaction_GroupByType {
 
   """ChPvn/21236"""
   changedByProvenance: GroupingKind
+
+  """[M] -/22323"""
+  memo: GroupingKind
+
+  """[M] -/22372"""
+  hasMemo: GroupingKind
 
   """ChDt/1211 + ChTm/1212 (datetime value)"""
   changedDateTime: GroupingKind
@@ -102890,6 +103076,12 @@ input ProductTransaction2_GroupByType {
   """[S(8)] DdsVerNo/21812"""
   ddsVerificationNumber: GroupingKind
 
+  """[M] -/22357"""
+  memo: GroupingKind
+
+  """[M] -/22406"""
+  hasMemo: GroupingKind
+
   """ChDt/14085 + ChTm/14086 (datetime value)"""
   changedDateTime: GroupingKind
 
@@ -103462,6 +103654,12 @@ input CapitalAssetTransaction_GroupByType {
 
   """ChPvn/21330"""
   changedByProvenance: GroupingKind
+
+  """[M] -/22331"""
+  memo: GroupingKind
+
+  """[M] -/22380"""
+  hasMemo: GroupingKind
 
   """ChDt/5448 + ChTm/5449 (datetime value)"""
   changedDateTime: GroupingKind
@@ -104834,6 +105032,12 @@ input OpenSupplierEntry_GroupByType {
   """ChPvn/21248"""
   changedByProvenance: GroupingKind
 
+  """[M] -/22326"""
+  memo: GroupingKind
+
+  """[M] -/22375"""
+  hasMemo: GroupingKind
+
   """ChDt/1352 + ChTm/1353 (datetime value)"""
   changedDateTime: GroupingKind
 
@@ -105532,6 +105736,12 @@ input Voucher_GroupByType {
 
   """IcPstAltNo/22100"""
   intercompanyPostingAlternativeNo: GroupingKind
+
+  """[M] -/22361"""
+  memo: GroupingKind
+
+  """[M] -/22410"""
+  hasMemo: GroupingKind
 
   """ChDt/912 + ChTm/913 (datetime value)"""
   changedDateTime: GroupingKind
@@ -106713,6 +106923,12 @@ input OpenCustomerEntry_GroupByType {
 
   """ChPvn/21234"""
   changedByProvenance: GroupingKind
+
+  """[M] -/22322"""
+  memo: GroupingKind
+
+  """[M] -/22371"""
+  hasMemo: GroupingKind
 
   """ChDt/1151 + ChTm/1152 (datetime value)"""
   changedDateTime: GroupingKind
@@ -109495,6 +109711,12 @@ input Appointment_GroupByType {
   """ChPvn/21338"""
   changedByProvenance: GroupingKind
 
+  """[M] -/22332"""
+  memo: GroupingKind
+
+  """[M] -/22381"""
+  hasMemo: GroupingKind
+
   """ChDt/3985 + ChTmms/14517 (datetime value)"""
   changedDateTime: GroupingKind
 
@@ -109749,6 +109971,12 @@ input TimeScheduleBalance_GroupByType {
 
   """ChPvn/21354"""
   changedByProvenance: GroupingKind
+
+  """[M] -/22335"""
+  memo: GroupingKind
+
+  """[M] -/22384"""
+  hasMemo: GroupingKind
 
   """ChDt/12416 + ChTm/12417 (datetime value)"""
   changedDateTime: GroupingKind
@@ -110649,6 +110877,12 @@ input Address_GroupByType {
 
   """ChPvn/21226"""
   changedByProvenance: GroupingKind
+
+  """[M] -/22321"""
+  memo: GroupingKind
+
+  """[M] -/22370"""
+  hasMemo: GroupingKind
 
   """ChDt/4165 + ChTm/4166 (datetime value)"""
   changedDateTime: GroupingKind
@@ -171664,6 +171898,12 @@ type FreeInformation1 {
   """ChPvn/21622 (as enumeration)"""
   changedByProvenanceAsEnum: ProvenanceDomain
 
+  """[M] -/22365"""
+  memo: String
+
+  """[M] -/22414"""
+  hasMemo: Byte
+
   """ChDt/11685 + ChTm/11686 (datetime value)"""
   changedDateTime: DateTime
 
@@ -173801,6 +174041,9 @@ type FreeInformation1ConnectionAggregate {
   """ChPvn/21622"""
   changedByProvenance: Int
 
+  """[M] -/22414"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -174224,6 +174467,12 @@ type FreeInformation1_CountConnectionAggregate {
   """ChPvn/21622"""
   changedByProvenance: Int
 
+  """[M] -/22365"""
+  memo: Int
+
+  """[M] -/22414"""
+  hasMemo: Int
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -174646,6 +174895,9 @@ type FreeInformation1WithDateTimeConnectionAggregate {
 
   """ChPvn/21622"""
   changedByProvenance: Int
+
+  """[M] -/22414"""
+  hasMemo: Byte
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -178251,6 +178503,12 @@ input FreeInformation1_GroupByType {
   """ChPvn/21622"""
   changedByProvenance: GroupingKind
 
+  """[M] -/22365"""
+  memo: GroupingKind
+
+  """[M] -/22414"""
+  hasMemo: GroupingKind
+
   """ChDt/11685 + ChTm/11686 (datetime value)"""
   changedDateTime: GroupingKind
 
@@ -178704,6 +178962,12 @@ input Structure_GroupByType {
   """ChPvn/21430"""
   changedByProvenance: GroupingKind
 
+  """[M] -/22349"""
+  memo: GroupingKind
+
+  """[M] -/22398"""
+  hasMemo: GroupingKind
+
   """ChDt/2702 + ChTm/2703 (datetime value)"""
   changedDateTime: GroupingKind
 
@@ -179042,6 +179306,12 @@ input BudgetLine_GroupByType {
 
   """ChPvn/21524"""
   changedByProvenance: GroupingKind
+
+  """[M] -/22360"""
+  memo: GroupingKind
+
+  """[M] -/22409"""
+  hasMemo: GroupingKind
 
   """ChDt/3307 + ChTm/3308 (datetime value)"""
   changedDateTime: GroupingKind
@@ -179564,6 +179834,12 @@ input FreeInformation2_GroupByType {
 
   """ChPvn/21624"""
   changedByProvenance: GroupingKind
+
+  """[M] -/22366"""
+  memo: GroupingKind
+
+  """[M] -/22415"""
+  hasMemo: GroupingKind
 
   """ChDt/11756 + ChTm/11757 (datetime value)"""
   changedDateTime: GroupingKind
@@ -180185,6 +180461,12 @@ input FreeInformation3_GroupByType {
 
   """ChPvn/21626"""
   changedByProvenance: GroupingKind
+
+  """[M] -/22367"""
+  memo: GroupingKind
+
+  """[M] -/22416"""
+  hasMemo: GroupingKind
 
   """ChDt/11827 + ChTm/11828 (datetime value)"""
   changedDateTime: GroupingKind
@@ -181244,6 +181526,12 @@ input ResourceReservation_GroupByType {
 
   """ChPvn/21348"""
   changedByProvenance: GroupingKind
+
+  """[M] -/22334"""
+  memo: GroupingKind
+
+  """[M] -/22383"""
+  hasMemo: GroupingKind
 
   """ChDt/4258 + ChTm/4259 (datetime value)"""
   changedDateTime: GroupingKind
@@ -187366,6 +187654,12 @@ type FreeInformation2 {
   """ChPvn/21624 (as enumeration)"""
   changedByProvenanceAsEnum: ProvenanceDomain
 
+  """[M] -/22366"""
+  memo: String
+
+  """[M] -/22415"""
+  hasMemo: Byte
+
   """ChDt/11756 + ChTm/11757 (datetime value)"""
   changedDateTime: DateTime
 
@@ -189503,6 +189797,9 @@ type FreeInformation2ConnectionAggregate {
   """ChPvn/21624"""
   changedByProvenance: Int
 
+  """[M] -/22415"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -189926,6 +190223,12 @@ type FreeInformation2_CountConnectionAggregate {
   """ChPvn/21624"""
   changedByProvenance: Int
 
+  """[M] -/22366"""
+  memo: Int
+
+  """[M] -/22415"""
+  hasMemo: Int
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -190348,6 +190651,9 @@ type FreeInformation2WithDateTimeConnectionAggregate {
 
   """ChPvn/21624"""
   changedByProvenance: Int
+
+  """[M] -/22415"""
+  hasMemo: Byte
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -191057,6 +191363,12 @@ type FreeInformation3 {
 
   """ChPvn/21626 (as enumeration)"""
   changedByProvenanceAsEnum: ProvenanceDomain
+
+  """[M] -/22367"""
+  memo: String
+
+  """[M] -/22416"""
+  hasMemo: Byte
 
   """ChDt/11827 + ChTm/11828 (datetime value)"""
   changedDateTime: DateTime
@@ -193195,6 +193507,9 @@ type FreeInformation3ConnectionAggregate {
   """ChPvn/21626"""
   changedByProvenance: Int
 
+  """[M] -/22416"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -193618,6 +193933,12 @@ type FreeInformation3_CountConnectionAggregate {
   """ChPvn/21626"""
   changedByProvenance: Int
 
+  """[M] -/22367"""
+  memo: Int
+
+  """[M] -/22416"""
+  hasMemo: Int
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -194040,6 +194361,9 @@ type FreeInformation3WithDateTimeConnectionAggregate {
 
   """ChPvn/21626"""
   changedByProvenance: Int
+
+  """[M] -/22416"""
+  hasMemo: Byte
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -194584,6 +194908,12 @@ type OrgUnit1 {
 
   """ChPvn/21390 (as enumeration)"""
   changedByProvenanceAsEnum: ProvenanceDomain
+
+  """[M] -/22336"""
+  memo: String
+
+  """[M] -/22385"""
+  hasMemo: Byte
 
   """ChDt/663 + ChTm/664 (datetime value)"""
   changedDateTime: DateTime
@@ -198217,6 +198547,9 @@ type OrgUnit1ConnectionAggregate {
   """ChPvn/21390"""
   changedByProvenance: Int
 
+  """[M] -/22385"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -198484,6 +198817,12 @@ type OrgUnit1_CountConnectionAggregate {
   """ChPvn/21390"""
   changedByProvenance: Int
 
+  """[M] -/22336"""
+  memo: Int
+
+  """[M] -/22385"""
+  hasMemo: Int
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -198696,6 +199035,9 @@ type OrgUnit1WithDateTimeConnectionAggregate {
 
   """ChPvn/21390"""
   changedByProvenance: Int
+
+  """[M] -/22385"""
+  hasMemo: Byte
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -199972,6 +200314,12 @@ type CustomerDocument {
   """ChPvn/21242 (as enumeration)"""
   changedByProvenanceAsEnum: ProvenanceDomain
 
+  """[M] -/22324"""
+  memo: String
+
+  """[M] -/22373"""
+  hasMemo: Byte
+
   """ChDt/15652 + ChTm/15653 (datetime value)"""
   changedDateTime: DateTime
 
@@ -200785,6 +201133,9 @@ type CustomerDocumentConnectionAggregate {
   """ChPvn/21242"""
   changedByProvenance: Int
 
+  """[M] -/22373"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -201211,6 +201562,12 @@ type CustomerDocument_CountConnectionAggregate {
   """ChPvn/21242"""
   changedByProvenance: Int
 
+  """[M] -/22324"""
+  memo: Int
+
+  """[M] -/22373"""
+  hasMemo: Int
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -201522,6 +201879,9 @@ type CustomerDocumentWithDateTimeConnectionAggregate {
 
   """ChPvn/21242"""
   changedByProvenance: Int
+
+  """[M] -/22373"""
+  hasMemo: Byte
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -202219,6 +202579,12 @@ type CustomerDocumentLine {
 
   """ChPvn/21244 (as enumeration)"""
   changedByProvenanceAsEnum: ProvenanceDomain
+
+  """[M] -/22325"""
+  memo: String
+
+  """[M] -/22374"""
+  hasMemo: Byte
 
   """ChDt/15839 + ChTm/15840 (datetime value)"""
   changedDateTime: DateTime
@@ -203057,6 +203423,9 @@ type CustomerDocumentLineConnectionAggregate {
   """ChPvn/21244"""
   changedByProvenance: Int
 
+  """[M] -/22374"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -203627,6 +203996,12 @@ type CustomerDocumentLine_CountConnectionAggregate {
   """ChPvn/21244"""
   changedByProvenance: Int
 
+  """[M] -/22325"""
+  memo: Int
+
+  """[M] -/22374"""
+  hasMemo: Int
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -204184,6 +204559,9 @@ type CustomerDocumentLineWithDateTimeConnectionAggregate {
 
   """ChPvn/21244"""
   changedByProvenance: Int
+
+  """[M] -/22374"""
+  hasMemo: Byte
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -206287,6 +206665,12 @@ type OpenCustomerEntry {
   """ChPvn/21234 (as enumeration)"""
   changedByProvenanceAsEnum: ProvenanceDomain
 
+  """[M] -/22322"""
+  memo: String
+
+  """[M] -/22371"""
+  hasMemo: Byte
+
   """ChDt/1151 + ChTm/1152 (datetime value)"""
   changedDateTime: DateTime
 
@@ -208211,6 +208595,9 @@ type OpenCustomerEntryConnectionAggregate {
   """ChPvn/21234"""
   changedByProvenance: Int
 
+  """[M] -/22371"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -208871,6 +209258,12 @@ type OpenCustomerEntry_CountConnectionAggregate {
   """ChPvn/21234"""
   changedByProvenance: Int
 
+  """[M] -/22322"""
+  memo: Int
+
+  """[M] -/22371"""
+  hasMemo: Int
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -209527,6 +209920,9 @@ type OpenCustomerEntryWithDateTimeConnectionAggregate {
 
   """ChPvn/21234"""
   changedByProvenance: Int
+
+  """[M] -/22371"""
+  hasMemo: Byte
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -214362,6 +214758,12 @@ type CustomerTransaction {
   """ChPvn/21236 (as enumeration)"""
   changedByProvenanceAsEnum: ProvenanceDomain
 
+  """[M] -/22323"""
+  memo: String
+
+  """[M] -/22372"""
+  hasMemo: Byte
+
   """ChDt/1211 + ChTm/1212 (datetime value)"""
   changedDateTime: DateTime
 
@@ -216572,6 +216974,9 @@ type CustomerTransactionConnectionAggregate {
   """ChPvn/21236"""
   changedByProvenance: Int
 
+  """[M] -/22372"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -217244,6 +217649,12 @@ type CustomerTransaction_CountConnectionAggregate {
   """ChPvn/21236"""
   changedByProvenance: Int
 
+  """[M] -/22323"""
+  memo: Int
+
+  """[M] -/22372"""
+  hasMemo: Int
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -217912,6 +218323,9 @@ type CustomerTransactionWithDateTimeConnectionAggregate {
 
   """ChPvn/21236"""
   changedByProvenance: Int
+
+  """[M] -/22372"""
+  hasMemo: Byte
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -219788,6 +220202,12 @@ type Voucher {
 
   """IcPstAltNo/22100"""
   intercompanyPostingAlternativeNo: Int
+
+  """[M] -/22361"""
+  memo: String
+
+  """[M] -/22410"""
+  hasMemo: Byte
 
   """ChDt/912 + ChTm/913 (datetime value)"""
   changedDateTime: DateTime
@@ -221955,6 +222375,9 @@ type VoucherConnectionAggregate {
   """IcPstAltNo/22100"""
   intercompanyPostingAlternativeNo: Int
 
+  """[M] -/22410"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -222492,6 +222915,12 @@ type Voucher_CountConnectionAggregate {
   """IcPstAltNo/22100"""
   intercompanyPostingAlternativeNo: Int
 
+  """[M] -/22361"""
+  memo: Int
+
+  """[M] -/22410"""
+  hasMemo: Int
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -222971,6 +223400,9 @@ type VoucherWithDateTimeConnectionAggregate {
 
   """IcPstAltNo/22100"""
   intercompanyPostingAlternativeNo: Int
+
+  """[M] -/22410"""
+  hasMemo: Byte
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -223554,6 +223986,12 @@ type OpenSupplierEntry {
 
   """ChPvn/21248 (as enumeration)"""
   changedByProvenanceAsEnum: ProvenanceDomain
+
+  """[M] -/22326"""
+  memo: String
+
+  """[M] -/22375"""
+  hasMemo: Byte
 
   """ChDt/1352 + ChTm/1353 (datetime value)"""
   changedDateTime: DateTime
@@ -225294,6 +225732,9 @@ type OpenSupplierEntryConnectionAggregate {
   """ChPvn/21248"""
   changedByProvenance: Int
 
+  """[M] -/22375"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -225783,6 +226224,12 @@ type OpenSupplierEntry_CountConnectionAggregate {
   """ChPvn/21248"""
   changedByProvenance: Int
 
+  """[M] -/22326"""
+  memo: Int
+
+  """[M] -/22375"""
+  hasMemo: Int
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -226241,6 +226688,9 @@ type OpenSupplierEntryWithDateTimeConnectionAggregate {
 
   """ChPvn/21248"""
   changedByProvenance: Int
+
+  """[M] -/22375"""
+  hasMemo: Byte
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -226872,6 +227322,12 @@ type GeneralLedgerTransaction {
 
   """ChPvn/21280 (as enumeration)"""
   changedByProvenanceAsEnum: ProvenanceDomain
+
+  """[M] -/22329"""
+  memo: String
+
+  """[M] -/22378"""
+  hasMemo: Byte
 
   """ChDt/1573 + ChTm/1574 (datetime value)"""
   changedDateTime: DateTime
@@ -229929,6 +230385,9 @@ type GeneralLedgerTransactionConnectionAggregate {
   """ChPvn/21280"""
   changedByProvenance: Int
 
+  """[M] -/22378"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -230349,6 +230808,12 @@ type GeneralLedgerTransaction_CountConnectionAggregate {
   """ChPvn/21280"""
   changedByProvenance: Int
 
+  """[M] -/22329"""
+  memo: Int
+
+  """[M] -/22378"""
+  hasMemo: Int
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -230726,6 +231191,9 @@ type GeneralLedgerTransactionWithDateTimeConnectionAggregate {
 
   """ChPvn/21280"""
   changedByProvenance: Int
+
+  """[M] -/22378"""
+  hasMemo: Byte
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -241950,6 +242418,12 @@ input CustomerDocument_GroupByType {
   """ChPvn/21242"""
   changedByProvenance: GroupingKind
 
+  """[M] -/22324"""
+  memo: GroupingKind
+
+  """[M] -/22373"""
+  hasMemo: GroupingKind
+
   """ChDt/15652 + ChTm/15653 (datetime value)"""
   changedDateTime: GroupingKind
 
@@ -244153,6 +244627,12 @@ input CustomerDocumentLine_GroupByType {
   """ChPvn/21244"""
   changedByProvenance: GroupingKind
 
+  """[M] -/22325"""
+  memo: GroupingKind
+
+  """[M] -/22374"""
+  hasMemo: GroupingKind
+
   """ChDt/15839 + ChTm/15840 (datetime value)"""
   changedDateTime: GroupingKind
 
@@ -245997,6 +246477,12 @@ type SupplierTransaction {
 
   """ChPvn/21250 (as enumeration)"""
   changedByProvenanceAsEnum: ProvenanceDomain
+
+  """[M] -/22327"""
+  memo: String
+
+  """[M] -/22376"""
+  hasMemo: Byte
 
   """ChDt/1412 + ChTm/1413 (datetime value)"""
   changedDateTime: DateTime
@@ -247959,6 +248445,9 @@ type SupplierTransactionConnectionAggregate {
   """ChPvn/21250"""
   changedByProvenance: Int
 
+  """[M] -/22376"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -248457,6 +248946,12 @@ type SupplierTransaction_CountConnectionAggregate {
   """ChPvn/21250"""
   changedByProvenance: Int
 
+  """[M] -/22327"""
+  memo: Int
+
+  """[M] -/22376"""
+  hasMemo: Int
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -248924,6 +249419,9 @@ type SupplierTransactionWithDateTimeConnectionAggregate {
 
   """ChPvn/21250"""
   changedByProvenance: Int
+
+  """[M] -/22376"""
+  hasMemo: Byte
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -251866,6 +252364,12 @@ type ProductTransaction {
   """[S(8)] DdsVerNo/21810"""
   ddsVerificationNumber: String
 
+  """[M] -/22356"""
+  memo: String
+
+  """[M] -/22405"""
+  hasMemo: Byte
+
   """ChDt/3398 + ChTm/3399 (datetime value)"""
   changedDateTime: DateTime
 
@@ -254086,6 +254590,9 @@ type ProductTransactionConnectionAggregate {
   """ChPvn/21496"""
   changedByProvenance: Int
 
+  """[M] -/22405"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -254893,6 +255400,12 @@ type ProductTransaction_CountConnectionAggregate {
   """[S(8)] DdsVerNo/21810"""
   ddsVerificationNumber: Int
 
+  """[M] -/22356"""
+  memo: Int
+
+  """[M] -/22405"""
+  hasMemo: Int
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -255655,6 +256168,9 @@ type ProductTransactionWithDateTimeConnectionAggregate {
   """ChPvn/21496"""
   changedByProvenance: Int
 
+  """[M] -/22405"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -256353,6 +256869,12 @@ type CapitalAssetTransaction {
 
   """ChPvn/21330 (as enumeration)"""
   changedByProvenanceAsEnum: ProvenanceDomain
+
+  """[M] -/22331"""
+  memo: String
+
+  """[M] -/22380"""
+  hasMemo: Byte
 
   """ChDt/5448 + ChTm/5449 (datetime value)"""
   changedDateTime: DateTime
@@ -257870,6 +258392,9 @@ type CapitalAssetTransactionConnectionAggregate {
   """ChPvn/21330"""
   changedByProvenance: Int
 
+  """[M] -/22380"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -258215,6 +258740,12 @@ type CapitalAssetTransaction_CountConnectionAggregate {
   """ChPvn/21330"""
   changedByProvenance: Int
 
+  """[M] -/22331"""
+  memo: Int
+
+  """[M] -/22380"""
+  hasMemo: Int
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -258532,6 +259063,9 @@ type CapitalAssetTransactionWithDateTimeConnectionAggregate {
 
   """ChPvn/21330"""
   changedByProvenance: Int
+
+  """[M] -/22380"""
+  hasMemo: Byte
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -259826,6 +260360,12 @@ type ProductTransaction2 {
 
   """[S(8)] DdsVerNo/21812"""
   ddsVerificationNumber: String
+
+  """[M] -/22357"""
+  memo: String
+
+  """[M] -/22406"""
+  hasMemo: Byte
 
   """ChDt/14085 + ChTm/14086 (datetime value)"""
   changedDateTime: DateTime
@@ -261537,6 +262077,9 @@ type ProductTransaction2ConnectionAggregate {
   """ChPvn/21498"""
   changedByProvenance: Int
 
+  """[M] -/22406"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -262344,6 +262887,12 @@ type ProductTransaction2_CountConnectionAggregate {
   """[S(8)] DdsVerNo/21812"""
   ddsVerificationNumber: Int
 
+  """[M] -/22357"""
+  memo: Int
+
+  """[M] -/22406"""
+  hasMemo: Int
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -263105,6 +263654,9 @@ type ProductTransaction2WithDateTimeConnectionAggregate {
 
   """ChPvn/21498"""
   changedByProvenance: Int
+
+  """[M] -/22406"""
+  hasMemo: Byte
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -270301,6 +270853,12 @@ type UpdatedVoucher {
   """IcPstAltNo/22101"""
   intercompanyPostingAlternativeNo: Int
 
+  """[M] -/22362"""
+  memo: String
+
+  """[M] -/22411"""
+  hasMemo: Byte
+
   """ChDt/1021 + ChTm/1022 (datetime value)"""
   changedDateTime: DateTime
 
@@ -272600,6 +273158,9 @@ type UpdatedVoucherConnectionAggregate {
   """IcPstAltNo/22101"""
   intercompanyPostingAlternativeNo: Int
 
+  """[M] -/22411"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -273137,6 +273698,12 @@ type UpdatedVoucher_CountConnectionAggregate {
   """IcPstAltNo/22101"""
   intercompanyPostingAlternativeNo: Int
 
+  """[M] -/22362"""
+  memo: Int
+
+  """[M] -/22411"""
+  hasMemo: Int
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -273616,6 +274183,9 @@ type UpdatedVoucherWithDateTimeConnectionAggregate {
 
   """IcPstAltNo/22101"""
   intercompanyPostingAlternativeNo: Int
+
+  """[M] -/22411"""
+  hasMemo: Byte
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -275028,6 +275598,12 @@ type OrderDocument {
 
   """ChPvn/21500 (as enumeration)"""
   changedByProvenanceAsEnum: ProvenanceDomain
+
+  """[M] -/22358"""
+  memo: String
+
+  """[M] -/22407"""
+  hasMemo: Byte
 
   """ChDt/13356 + ChTm/13357 (datetime value)"""
   changedDateTime: DateTime
@@ -276864,6 +277440,9 @@ type OrderDocumentConnectionAggregate {
   """ChPvn/21500"""
   changedByProvenance: Int
 
+  """[M] -/22407"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -277677,6 +278256,12 @@ type OrderDocument_CountConnectionAggregate {
   """ChPvn/21500"""
   changedByProvenance: Int
 
+  """[M] -/22358"""
+  memo: Int
+
+  """[M] -/22407"""
+  hasMemo: Int
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -278399,6 +278984,9 @@ type OrderDocumentWithDateTimeConnectionAggregate {
 
   """ChPvn/21500"""
   changedByProvenance: Int
+
+  """[M] -/22407"""
+  hasMemo: Byte
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -280448,6 +281036,12 @@ input OrderDocument_GroupByType {
 
   """ChPvn/21500"""
   changedByProvenance: GroupingKind
+
+  """[M] -/22358"""
+  memo: GroupingKind
+
+  """[M] -/22407"""
+  hasMemo: GroupingKind
 
   """ChDt/13356 + ChTm/13357 (datetime value)"""
   changedDateTime: GroupingKind
@@ -284678,6 +285272,12 @@ type OrderDocumentLine {
   """[S(8)] DdsVerNo/21808"""
   ddsVerificationNumber: String
 
+  """[M] -/22359"""
+  memo: String
+
+  """[M] -/22408"""
+  hasMemo: Byte
+
   """ChDt/13695 + ChTm/13696 (datetime value)"""
   changedDateTime: DateTime
 
@@ -286673,6 +287273,9 @@ type OrderDocumentLineConnectionAggregate {
   """ChPvn/21506"""
   changedByProvenance: Int
 
+  """[M] -/22408"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -287729,6 +288332,12 @@ type OrderDocumentLine_CountConnectionAggregate {
   """[S(8)] DdsVerNo/21808"""
   ddsVerificationNumber: Int
 
+  """[M] -/22359"""
+  memo: Int
+
+  """[M] -/22408"""
+  hasMemo: Int
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -288742,6 +289351,9 @@ type OrderDocumentLineWithDateTimeConnectionAggregate {
 
   """ChPvn/21506"""
   changedByProvenance: Int
+
+  """[M] -/22408"""
+  hasMemo: Byte
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -291157,6 +291769,12 @@ input OrderDocumentLine_GroupByType {
 
   """[S(8)] DdsVerNo/21808"""
   ddsVerificationNumber: GroupingKind
+
+  """[M] -/22359"""
+  memo: GroupingKind
+
+  """[M] -/22408"""
+  hasMemo: GroupingKind
 
   """ChDt/13695 + ChTm/13696 (datetime value)"""
   changedDateTime: GroupingKind
@@ -295561,6 +296179,12 @@ type Order {
   """SumDtyFr/22026"""
   sumDutyFreeAmount: Decimal
 
+  """[M] -/22354"""
+  memo: String
+
+  """[M] -/22403"""
+  hasMemo: Byte
+
   """ChDt/2945 + ChTmms/14519 (datetime value)"""
   changedDateTime: DateTime
 
@@ -299315,6 +299939,9 @@ type OrderConnectionAggregate {
   """SumDtyFr/22026"""
   sumDutyFreeAmount: Decimal
 
+  """[M] -/22403"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -300212,6 +300839,12 @@ type Order_CountConnectionAggregate {
   """SumDtyFr/22026"""
   sumDutyFreeAmount: Int
 
+  """[M] -/22354"""
+  memo: Int
+
+  """[M] -/22403"""
+  hasMemo: Int
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -301010,6 +301643,9 @@ type OrderWithDateTimeConnectionAggregate {
   """SumDtyFr/22026"""
   sumDutyFreeAmount: Decimal
 
+  """[M] -/22403"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -301724,6 +302360,12 @@ type Appointment {
 
   """ChPvn/21338 (as enumeration)"""
   changedByProvenanceAsEnum: ProvenanceDomain
+
+  """[M] -/22332"""
+  memo: String
+
+  """[M] -/22381"""
+  hasMemo: Byte
 
   """ChDt/3985 + ChTmms/14517 (datetime value)"""
   changedDateTime: DateTime
@@ -302826,6 +303468,9 @@ type AppointmentConnectionAggregate {
   """ChPvn/21338"""
   changedByProvenance: Int
 
+  """[M] -/22381"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -303267,6 +303912,12 @@ type Appointment_CountConnectionAggregate {
   """ChPvn/21338"""
   changedByProvenance: Int
 
+  """[M] -/22332"""
+  memo: Int
+
+  """[M] -/22381"""
+  hasMemo: Int
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -303704,6 +304355,9 @@ type AppointmentWithDateTimeConnectionAggregate {
 
   """ChPvn/21338"""
   changedByProvenance: Int
+
+  """[M] -/22381"""
+  hasMemo: Byte
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -304146,6 +304800,12 @@ type TimeScheduleBalance {
   """ChPvn/21354 (as enumeration)"""
   changedByProvenanceAsEnum: ProvenanceDomain
 
+  """[M] -/22335"""
+  memo: String
+
+  """[M] -/22384"""
+  hasMemo: Byte
+
   """ChDt/12416 + ChTm/12417 (datetime value)"""
   changedDateTime: DateTime
 
@@ -304489,6 +305149,9 @@ type TimeScheduleBalanceConnectionAggregate {
   """ChPvn/21354"""
   changedByProvenance: Int
 
+  """[M] -/22384"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -304617,6 +305280,12 @@ type TimeScheduleBalance_CountConnectionAggregate {
 
   """ChPvn/21354"""
   changedByProvenance: Int
+
+  """[M] -/22335"""
+  memo: Int
+
+  """[M] -/22384"""
+  hasMemo: Int
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -304800,6 +305469,9 @@ type TimeScheduleBalanceWithDateTimeConnectionAggregate {
 
   """ChPvn/21354"""
   changedByProvenance: Int
+
+  """[M] -/22384"""
+  hasMemo: Byte
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -306909,6 +307581,12 @@ type Resource {
   """ChPvn/21346 (as enumeration)"""
   changedByProvenanceAsEnum: ProvenanceDomain
 
+  """[M] -/22333"""
+  memo: String
+
+  """[M] -/22382"""
+  hasMemo: Byte
+
   """ChDt/3828 + ChTmms/14518 (datetime value)"""
   changedDateTime: DateTime
 
@@ -307939,6 +308617,9 @@ type ResourceConnectionAggregate {
   """ChPvn/21346"""
   changedByProvenance: Int
 
+  """[M] -/22382"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -308092,6 +308773,12 @@ type Resource_CountConnectionAggregate {
   """ChPvn/21346"""
   changedByProvenance: Int
 
+  """[M] -/22333"""
+  memo: Int
+
+  """[M] -/22382"""
+  hasMemo: Int
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -308202,6 +308889,9 @@ type ResourceWithDateTimeConnectionAggregate {
 
   """ChPvn/21346"""
   changedByProvenance: Int
+
+  """[M] -/22382"""
+  hasMemo: Byte
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -309240,6 +309930,12 @@ type ResourceReservation {
   """ChPvn/21348 (as enumeration)"""
   changedByProvenanceAsEnum: ProvenanceDomain
 
+  """[M] -/22334"""
+  memo: String
+
+  """[M] -/22383"""
+  hasMemo: Byte
+
   """ChDt/4258 + ChTm/4259 (datetime value)"""
   changedDateTime: DateTime
 
@@ -309503,6 +310199,9 @@ type ResourceReservationConnectionAggregate {
   """ChPvn/21348"""
   changedByProvenance: Int
 
+  """[M] -/22383"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -309620,6 +310319,12 @@ type ResourceReservation_CountConnectionAggregate {
   """ChPvn/21348"""
   changedByProvenance: Int
 
+  """[M] -/22334"""
+  memo: Int
+
+  """[M] -/22383"""
+  hasMemo: Int
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -309724,6 +310429,9 @@ type ResourceReservationWithDateTimeConnectionAggregate {
 
   """ChPvn/21348"""
   changedByProvenance: Int
+
+  """[M] -/22383"""
+  hasMemo: Byte
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -314614,6 +315322,12 @@ type Shipment {
   """[S(8)] DdsVerNo/21818"""
   ddsVerificationNumber: String
 
+  """[M] -/22353"""
+  memo: String
+
+  """[M] -/22402"""
+  hasMemo: Byte
+
   """ChDt/2840 + ChTm/2841 (datetime value)"""
   changedDateTime: DateTime
 
@@ -315756,6 +316470,9 @@ type ShipmentConnectionAggregate {
   """ChPvn/21466"""
   changedByProvenance: Int
 
+  """[M] -/22402"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -316044,6 +316761,12 @@ type Shipment_CountConnectionAggregate {
   """[S(8)] DdsVerNo/21818"""
   ddsVerificationNumber: Int
 
+  """[M] -/22353"""
+  memo: Int
+
+  """[M] -/22402"""
+  hasMemo: Int
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -316307,6 +317030,9 @@ type ShipmentWithDateTimeConnectionAggregate {
 
   """ChPvn/21466"""
   changedByProvenance: Int
+
+  """[M] -/22402"""
+  hasMemo: Byte
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -319030,6 +319756,12 @@ type Product {
 
   """StProdUn/21821"""
   defaultProductionUnit: Int
+
+  """[M] -/22348"""
+  memo: String
+
+  """[M] -/22397"""
+  hasMemo: Byte
 
   """ChDt/2603 + ChTmms/16616 (datetime value)"""
   changedDateTime: DateTime
@@ -323122,6 +323854,9 @@ type ProductConnectionAggregate {
   """StProdUn/21821"""
   defaultProductionUnit: Int
 
+  """[M] -/22397"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -323503,6 +324238,12 @@ type Product_CountConnectionAggregate {
   """StProdUn/21821"""
   defaultProductionUnit: Int
 
+  """[M] -/22348"""
+  memo: Int
+
+  """[M] -/22397"""
+  hasMemo: Int
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -323790,6 +324531,9 @@ type ProductWithDateTimeConnectionAggregate {
 
   """StProdUn/21821"""
   defaultProductionUnit: Int
+
+  """[M] -/22397"""
+  hasMemo: Byte
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -324187,6 +324931,12 @@ type GeneralLedgerAccount {
 
   """ChPvn/21276 (as enumeration)"""
   changedByProvenanceAsEnum: ProvenanceDomain
+
+  """[M] -/22328"""
+  memo: String
+
+  """[M] -/22377"""
+  hasMemo: Byte
 
   """ChDt/1504 + ChTm/1505 (datetime value)"""
   changedDateTime: DateTime
@@ -335427,6 +336177,9 @@ type GeneralLedgerAccountConnectionAggregate {
   """ChPvn/21276"""
   changedByProvenance: Int
 
+  """[M] -/22377"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -335718,6 +336471,12 @@ type GeneralLedgerAccount_CountConnectionAggregate {
   """ChPvn/21276"""
   changedByProvenance: Int
 
+  """[M] -/22328"""
+  memo: Int
+
+  """[M] -/22377"""
+  hasMemo: Int
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -335933,6 +336692,9 @@ type GeneralLedgerAccountWithDateTimeConnectionAggregate {
 
   """ChPvn/21276"""
   changedByProvenance: Int
+
+  """[M] -/22377"""
+  hasMemo: Byte
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -341090,6 +341852,12 @@ type CompanyInformation {
   """ChPvn/21542 (as enumeration)"""
   changedByProvenanceAsEnum: ProvenanceDomain
 
+  """[M] -/22364"""
+  memo: String
+
+  """[M] -/22413"""
+  hasMemo: Byte
+
   """ChDt/518 + ChTm/519 (datetime value)"""
   changedDateTime: DateTime
 
@@ -345261,6 +346029,9 @@ type CompanyInformationConnectionAggregate {
   """ChPvn/21542"""
   changedByProvenance: Int
 
+  """[M] -/22413"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -346014,6 +346785,12 @@ type CompanyInformation_CountConnectionAggregate {
   """ChPvn/21542"""
   changedByProvenance: Int
 
+  """[M] -/22364"""
+  memo: Int
+
+  """[M] -/22413"""
+  hasMemo: Int
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -346553,6 +347330,9 @@ type CompanyInformationWithDateTimeConnectionAggregate {
 
   """ChPvn/21542"""
   changedByProvenance: Int
+
+  """[M] -/22413"""
+  hasMemo: Byte
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -350560,6 +351340,12 @@ input CompanyInformation_GroupByType {
   """ChPvn/21542"""
   changedByProvenance: GroupingKind
 
+  """[M] -/22364"""
+  memo: GroupingKind
+
+  """[M] -/22413"""
+  hasMemo: GroupingKind
+
   """ChDt/518 + ChTm/519 (datetime value)"""
   changedDateTime: GroupingKind
 
@@ -353414,6 +354200,12 @@ type OrgUnit2 {
 
   """ChPvn/21392 (as enumeration)"""
   changedByProvenanceAsEnum: ProvenanceDomain
+
+  """[M] -/22337"""
+  memo: String
+
+  """[M] -/22386"""
+  hasMemo: Byte
 
   """ChDt/692 + ChTm/693 (datetime value)"""
   changedDateTime: DateTime
@@ -357098,6 +357890,9 @@ type OrgUnit2ConnectionAggregate {
   """ChPvn/21392"""
   changedByProvenance: Int
 
+  """[M] -/22386"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -357365,6 +358160,12 @@ type OrgUnit2_CountConnectionAggregate {
   """ChPvn/21392"""
   changedByProvenance: Int
 
+  """[M] -/22337"""
+  memo: Int
+
+  """[M] -/22386"""
+  hasMemo: Int
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -357577,6 +358378,9 @@ type OrgUnit2WithDateTimeConnectionAggregate {
 
   """ChPvn/21392"""
   changedByProvenance: Int
+
+  """[M] -/22386"""
+  hasMemo: Byte
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -359251,6 +360055,12 @@ type CapitalAsset {
 
   """ChPvn/21328 (as enumeration)"""
   changedByProvenanceAsEnum: ProvenanceDomain
+
+  """[M] -/22330"""
+  memo: String
+
+  """[M] -/22379"""
+  hasMemo: Byte
 
   """ChDt/5409 + ChTm/5410 (datetime value)"""
   changedDateTime: DateTime
@@ -361918,6 +362728,9 @@ type CapitalAssetConnectionAggregate {
   """ChPvn/21328"""
   changedByProvenance: Int
 
+  """[M] -/22379"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -362185,6 +362998,12 @@ type CapitalAsset_CountConnectionAggregate {
   """ChPvn/21328"""
   changedByProvenance: Int
 
+  """[M] -/22330"""
+  memo: Int
+
+  """[M] -/22379"""
+  hasMemo: Int
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -362415,6 +363234,9 @@ type CapitalAssetWithDateTimeConnectionAggregate {
 
   """ChPvn/21328"""
   changedByProvenance: Int
+
+  """[M] -/22379"""
+  hasMemo: Byte
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -409762,6 +410584,12 @@ type Address {
   """ChPvn/21226 (as enumeration)"""
   changedByProvenanceAsEnum: ProvenanceDomain
 
+  """[M] -/22321"""
+  memo: String
+
+  """[M] -/22370"""
+  hasMemo: Byte
+
   """ChDt/4165 + ChTm/4166 (datetime value)"""
   changedDateTime: DateTime
 
@@ -410217,6 +411045,9 @@ type AddressConnectionAggregate {
   """ChPvn/21226"""
   changedByProvenance: Int
 
+  """[M] -/22370"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -410403,6 +411234,12 @@ type Address_CountConnectionAggregate {
   """ChPvn/21226"""
   changedByProvenance: Int
 
+  """[M] -/22321"""
+  memo: Int
+
+  """[M] -/22370"""
+  hasMemo: Int
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -410513,6 +411350,9 @@ type AddressWithDateTimeConnectionAggregate {
 
   """ChPvn/21226"""
   changedByProvenance: Int
+
+  """[M] -/22370"""
+  hasMemo: Byte
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -411943,6 +412783,12 @@ type OrgUnit6 {
 
   """ChPvn/21400 (as enumeration)"""
   changedByProvenanceAsEnum: ProvenanceDomain
+
+  """[M] -/22341"""
+  memo: String
+
+  """[M] -/22390"""
+  hasMemo: Byte
 
   """ChDt/808 + ChTm/809 (datetime value)"""
   changedDateTime: DateTime
@@ -415627,6 +416473,9 @@ type OrgUnit6ConnectionAggregate {
   """ChPvn/21400"""
   changedByProvenance: Int
 
+  """[M] -/22390"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -415894,6 +416743,12 @@ type OrgUnit6_CountConnectionAggregate {
   """ChPvn/21400"""
   changedByProvenance: Int
 
+  """[M] -/22341"""
+  memo: Int
+
+  """[M] -/22390"""
+  hasMemo: Int
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -416106,6 +416961,9 @@ type OrgUnit6WithDateTimeConnectionAggregate {
 
   """ChPvn/21400"""
   changedByProvenance: Int
+
+  """[M] -/22390"""
+  hasMemo: Byte
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -424874,6 +425732,12 @@ type OrgUnit3 {
   """ChPvn/21394 (as enumeration)"""
   changedByProvenanceAsEnum: ProvenanceDomain
 
+  """[M] -/22338"""
+  memo: String
+
+  """[M] -/22387"""
+  hasMemo: Byte
+
   """ChDt/721 + ChTm/722 (datetime value)"""
   changedDateTime: DateTime
 
@@ -428506,6 +429370,9 @@ type OrgUnit3ConnectionAggregate {
   """ChPvn/21394"""
   changedByProvenance: Int
 
+  """[M] -/22387"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -428773,6 +429640,12 @@ type OrgUnit3_CountConnectionAggregate {
   """ChPvn/21394"""
   changedByProvenance: Int
 
+  """[M] -/22338"""
+  memo: Int
+
+  """[M] -/22387"""
+  hasMemo: Int
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -428985,6 +429858,9 @@ type OrgUnit3WithDateTimeConnectionAggregate {
 
   """ChPvn/21394"""
   changedByProvenance: Int
+
+  """[M] -/22387"""
+  hasMemo: Byte
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -431260,6 +432136,12 @@ type OrgUnit4 {
 
   """ChPvn/21396 (as enumeration)"""
   changedByProvenanceAsEnum: ProvenanceDomain
+
+  """[M] -/22339"""
+  memo: String
+
+  """[M] -/22388"""
+  hasMemo: Byte
 
   """ChDt/750 + ChTm/751 (datetime value)"""
   changedDateTime: DateTime
@@ -434893,6 +435775,9 @@ type OrgUnit4ConnectionAggregate {
   """ChPvn/21396"""
   changedByProvenance: Int
 
+  """[M] -/22388"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -435160,6 +436045,12 @@ type OrgUnit4_CountConnectionAggregate {
   """ChPvn/21396"""
   changedByProvenance: Int
 
+  """[M] -/22339"""
+  memo: Int
+
+  """[M] -/22388"""
+  hasMemo: Int
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -435372,6 +436263,9 @@ type OrgUnit4WithDateTimeConnectionAggregate {
 
   """ChPvn/21396"""
   changedByProvenance: Int
+
+  """[M] -/22388"""
+  hasMemo: Byte
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -437502,6 +438396,12 @@ type OrgUnit5 {
 
   """ChPvn/21398 (as enumeration)"""
   changedByProvenanceAsEnum: ProvenanceDomain
+
+  """[M] -/22340"""
+  memo: String
+
+  """[M] -/22389"""
+  hasMemo: Byte
 
   """ChDt/779 + ChTm/780 (datetime value)"""
   changedDateTime: DateTime
@@ -441135,6 +442035,9 @@ type OrgUnit5ConnectionAggregate {
   """ChPvn/21398"""
   changedByProvenance: Int
 
+  """[M] -/22389"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -441402,6 +442305,12 @@ type OrgUnit5_CountConnectionAggregate {
   """ChPvn/21398"""
   changedByProvenance: Int
 
+  """[M] -/22340"""
+  memo: Int
+
+  """[M] -/22389"""
+  hasMemo: Int
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -441614,6 +442523,9 @@ type OrgUnit5WithDateTimeConnectionAggregate {
 
   """ChPvn/21398"""
   changedByProvenance: Int
+
+  """[M] -/22389"""
+  hasMemo: Byte
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -443893,6 +444805,12 @@ type OrgUnit7 {
 
   """ChPvn/21402 (as enumeration)"""
   changedByProvenanceAsEnum: ProvenanceDomain
+
+  """[M] -/22342"""
+  memo: String
+
+  """[M] -/22391"""
+  hasMemo: Byte
 
   """ChDt/10088 + ChTm/10089 (datetime value)"""
   changedDateTime: DateTime
@@ -447520,6 +448438,9 @@ type OrgUnit7ConnectionAggregate {
   """ChPvn/21402"""
   changedByProvenance: Int
 
+  """[M] -/22391"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -447787,6 +448708,12 @@ type OrgUnit7_CountConnectionAggregate {
   """ChPvn/21402"""
   changedByProvenance: Int
 
+  """[M] -/22342"""
+  memo: Int
+
+  """[M] -/22391"""
+  hasMemo: Int
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -447993,6 +448920,9 @@ type OrgUnit7WithDateTimeConnectionAggregate {
 
   """ChPvn/21402"""
   changedByProvenance: Int
+
+  """[M] -/22391"""
+  hasMemo: Byte
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -450159,6 +451089,12 @@ type OrgUnit8 {
 
   """ChPvn/21404 (as enumeration)"""
   changedByProvenanceAsEnum: ProvenanceDomain
+
+  """[M] -/22343"""
+  memo: String
+
+  """[M] -/22392"""
+  hasMemo: Byte
 
   """ChDt/10163 + ChTm/10164 (datetime value)"""
   changedDateTime: DateTime
@@ -453837,6 +454773,9 @@ type OrgUnit8ConnectionAggregate {
   """ChPvn/21404"""
   changedByProvenance: Int
 
+  """[M] -/22392"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -454104,6 +455043,12 @@ type OrgUnit8_CountConnectionAggregate {
   """ChPvn/21404"""
   changedByProvenance: Int
 
+  """[M] -/22343"""
+  memo: Int
+
+  """[M] -/22392"""
+  hasMemo: Int
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -454310,6 +455255,9 @@ type OrgUnit8WithDateTimeConnectionAggregate {
 
   """ChPvn/21404"""
   changedByProvenance: Int
+
+  """[M] -/22392"""
+  hasMemo: Byte
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -457127,6 +458075,12 @@ type OrgUnit9 {
 
   """ChPvn/21406 (as enumeration)"""
   changedByProvenanceAsEnum: ProvenanceDomain
+
+  """[M] -/22344"""
+  memo: String
+
+  """[M] -/22393"""
+  hasMemo: Byte
 
   """ChDt/10238 + ChTm/10239 (datetime value)"""
   changedDateTime: DateTime
@@ -460754,6 +461708,9 @@ type OrgUnit9ConnectionAggregate {
   """ChPvn/21406"""
   changedByProvenance: Int
 
+  """[M] -/22393"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -461021,6 +461978,12 @@ type OrgUnit9_CountConnectionAggregate {
   """ChPvn/21406"""
   changedByProvenance: Int
 
+  """[M] -/22344"""
+  memo: Int
+
+  """[M] -/22393"""
+  hasMemo: Int
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -461227,6 +462190,9 @@ type OrgUnit9WithDateTimeConnectionAggregate {
 
   """ChPvn/21406"""
   changedByProvenance: Int
+
+  """[M] -/22393"""
+  hasMemo: Byte
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -463421,6 +464387,12 @@ type OrgUnit10 {
 
   """ChPvn/21408 (as enumeration)"""
   changedByProvenanceAsEnum: ProvenanceDomain
+
+  """[M] -/22345"""
+  memo: String
+
+  """[M] -/22394"""
+  hasMemo: Byte
 
   """ChDt/10313 + ChTm/10314 (datetime value)"""
   changedDateTime: DateTime
@@ -467050,6 +468022,9 @@ type OrgUnit10ConnectionAggregate {
   """ChPvn/21408"""
   changedByProvenance: Int
 
+  """[M] -/22394"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -467317,6 +468292,12 @@ type OrgUnit10_CountConnectionAggregate {
   """ChPvn/21408"""
   changedByProvenance: Int
 
+  """[M] -/22345"""
+  memo: Int
+
+  """[M] -/22394"""
+  hasMemo: Int
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -467523,6 +468504,9 @@ type OrgUnit10WithDateTimeConnectionAggregate {
 
   """ChPvn/21408"""
   changedByProvenance: Int
+
+  """[M] -/22394"""
+  hasMemo: Byte
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -469731,6 +470715,12 @@ type OrgUnit11 {
 
   """ChPvn/21410 (as enumeration)"""
   changedByProvenanceAsEnum: ProvenanceDomain
+
+  """[M] -/22346"""
+  memo: String
+
+  """[M] -/22395"""
+  hasMemo: Byte
 
   """ChDt/10388 + ChTm/10389 (datetime value)"""
   changedDateTime: DateTime
@@ -473360,6 +474350,9 @@ type OrgUnit11ConnectionAggregate {
   """ChPvn/21410"""
   changedByProvenance: Int
 
+  """[M] -/22395"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -473627,6 +474620,12 @@ type OrgUnit11_CountConnectionAggregate {
   """ChPvn/21410"""
   changedByProvenance: Int
 
+  """[M] -/22346"""
+  memo: Int
+
+  """[M] -/22395"""
+  hasMemo: Int
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -473833,6 +474832,9 @@ type OrgUnit11WithDateTimeConnectionAggregate {
 
   """ChPvn/21410"""
   changedByProvenance: Int
+
+  """[M] -/22395"""
+  hasMemo: Byte
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -476055,6 +477057,12 @@ type OrgUnit12 {
 
   """ChPvn/21412 (as enumeration)"""
   changedByProvenanceAsEnum: ProvenanceDomain
+
+  """[M] -/22347"""
+  memo: String
+
+  """[M] -/22396"""
+  hasMemo: Byte
 
   """ChDt/10463 + ChTm/10464 (datetime value)"""
   changedDateTime: DateTime
@@ -479684,6 +480692,9 @@ type OrgUnit12ConnectionAggregate {
   """ChPvn/21412"""
   changedByProvenance: Int
 
+  """[M] -/22396"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -479951,6 +480962,12 @@ type OrgUnit12_CountConnectionAggregate {
   """ChPvn/21412"""
   changedByProvenance: Int
 
+  """[M] -/22347"""
+  memo: Int
+
+  """[M] -/22396"""
+  hasMemo: Int
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -480157,6 +481174,9 @@ type OrgUnit12WithDateTimeConnectionAggregate {
 
   """ChPvn/21412"""
   changedByProvenance: Int
+
+  """[M] -/22396"""
+  hasMemo: Byte
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -484428,6 +485448,12 @@ type BudgetLine {
   """ChPvn/21524 (as enumeration)"""
   changedByProvenanceAsEnum: ProvenanceDomain
 
+  """[M] -/22360"""
+  memo: String
+
+  """[M] -/22409"""
+  hasMemo: Byte
+
   """ChDt/3307 + ChTm/3308 (datetime value)"""
   changedDateTime: DateTime
 
@@ -485001,6 +486027,9 @@ type BudgetLineConnectionAggregate {
   """ChPvn/21524"""
   changedByProvenance: Int
 
+  """[M] -/22409"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -485202,6 +486231,12 @@ type BudgetLine_CountConnectionAggregate {
   """ChPvn/21524"""
   changedByProvenance: Int
 
+  """[M] -/22360"""
+  memo: Int
+
+  """[M] -/22409"""
+  hasMemo: Int
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -485375,6 +486410,9 @@ type BudgetLineWithDateTimeConnectionAggregate {
 
   """ChPvn/21524"""
   changedByProvenance: Int
+
+  """[M] -/22409"""
+  hasMemo: Byte
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -493500,6 +494538,12 @@ type Structure {
   """ChPvn/21430 (as enumeration)"""
   changedByProvenanceAsEnum: ProvenanceDomain
 
+  """[M] -/22349"""
+  memo: String
+
+  """[M] -/22398"""
+  hasMemo: Byte
+
   """ChDt/2702 + ChTm/2703 (datetime value)"""
   changedDateTime: DateTime
 
@@ -494065,6 +495109,9 @@ type StructureConnectionAggregate {
   """ChPvn/21430"""
   changedByProvenance: Int
 
+  """[M] -/22398"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -494302,6 +495349,12 @@ type Structure_CountConnectionAggregate {
   """ChPvn/21430"""
   changedByProvenance: Int
 
+  """[M] -/22349"""
+  memo: Int
+
+  """[M] -/22398"""
+  hasMemo: Int
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -494472,6 +495525,9 @@ type StructureWithDateTimeConnectionAggregate {
 
   """ChPvn/21430"""
   changedByProvenance: Int
+
+  """[M] -/22398"""
+  hasMemo: Byte
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -498205,6 +499261,12 @@ type StockBalance {
   """ChPvn/21462 (as enumeration)"""
   changedByProvenanceAsEnum: ProvenanceDomain
 
+  """[M] -/22352"""
+  memo: String
+
+  """[M] -/22401"""
+  hasMemo: Byte
+
   """ChDt/2794 + ChTm/2795 (datetime value)"""
   changedDateTime: DateTime
 
@@ -499728,6 +500790,9 @@ type StockBalanceConnectionAggregate {
   """ChPvn/21462"""
   changedByProvenance: Int
 
+  """[M] -/22401"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -500141,6 +501206,12 @@ type StockBalance_CountConnectionAggregate {
 
   """ChPvn/21462"""
   changedByProvenance: Int
+
+  """[M] -/22352"""
+  memo: Int
+
+  """[M] -/22401"""
+  hasMemo: Int
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -500561,6 +501632,9 @@ type StockBalanceWithDateTimeConnectionAggregate {
 
   """ChPvn/21462"""
   changedByProvenance: Int
+
+  """[M] -/22401"""
+  hasMemo: Byte
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -503599,6 +504673,12 @@ type OrderLine {
 
   """ProdAltNo/22075"""
   productAlternativeNo: Int
+
+  """[M] -/22355"""
+  memo: String
+
+  """[M] -/22404"""
+  hasMemo: Byte
 
   """ChDt/3029 + ChTmms/14522 (datetime value)"""
   changedDateTime: DateTime
@@ -506702,6 +507782,9 @@ type OrderLineConnectionAggregate {
   """ProdAltNo/22075"""
   productAlternativeNo: Int
 
+  """[M] -/22404"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -507770,6 +508853,12 @@ type OrderLine_CountConnectionAggregate {
   """ProdAltNo/22075"""
   productAlternativeNo: Int
 
+  """[M] -/22355"""
+  memo: Int
+
+  """[M] -/22404"""
+  hasMemo: Int
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -508792,6 +509881,9 @@ type OrderLineWithDateTimeConnectionAggregate {
 
   """ProdAltNo/22075"""
   productAlternativeNo: Int
+
+  """[M] -/22404"""
+  hasMemo: Byte
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -525252,6 +526344,12 @@ type DeliveryAlternative {
   """ChPvn/21432 (as enumeration)"""
   changedByProvenanceAsEnum: ProvenanceDomain
 
+  """[M] -/22350"""
+  memo: String
+
+  """[M] -/22399"""
+  hasMemo: Byte
+
   """ChDt/2625 + ChTm/2626 (datetime value)"""
   changedDateTime: DateTime
 
@@ -526025,6 +527123,9 @@ type DeliveryAlternativeConnectionAggregate {
   """ChPvn/21432"""
   changedByProvenance: Int
 
+  """[M] -/22399"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -526217,6 +527318,12 @@ type DeliveryAlternative_CountConnectionAggregate {
   """ChPvn/21432"""
   changedByProvenance: Int
 
+  """[M] -/22350"""
+  memo: Int
+
+  """[M] -/22399"""
+  hasMemo: Int
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -526378,6 +527485,9 @@ type DeliveryAlternativeWithDateTimeConnectionAggregate {
 
   """ChPvn/21432"""
   changedByProvenance: Int
+
+  """[M] -/22399"""
+  hasMemo: Byte
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -547257,6 +548367,12 @@ type AssociateInformation {
   """ChPvn/21224 (as enumeration)"""
   changedByProvenanceAsEnum: ProvenanceDomain
 
+  """[M] -/22369"""
+  hasMemo: Byte
+
+  """[M] -/22419"""
+  memo: String
+
   """ChDt/8180 + ChTmms/14516 (datetime value)"""
   changedDateTime: DateTime
 
@@ -547438,6 +548554,9 @@ type AssociateInformationConnectionAggregate {
   """ChPvn/21224"""
   changedByProvenance: Int
 
+  """[M] -/22369"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -547540,6 +548659,12 @@ type AssociateInformation_CountConnectionAggregate {
   """ChPvn/21224"""
   changedByProvenance: Int
 
+  """[M] -/22369"""
+  hasMemo: Int
+
+  """[M] -/22419"""
+  memo: Int
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -547632,6 +548757,9 @@ type AssociateInformationWithDateTimeConnectionAggregate {
 
   """ChPvn/21224"""
   changedByProvenance: Int
+
+  """[M] -/22369"""
+  hasMemo: Byte
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -547940,6 +549068,12 @@ input AssociateInformation_GroupByType {
 
   """ChPvn/21224"""
   changedByProvenance: GroupingKind
+
+  """[M] -/22369"""
+  hasMemo: GroupingKind
+
+  """[M] -/22419"""
+  memo: GroupingKind
 
   """ChDt/8180 + ChTmms/14516 (datetime value)"""
   changedDateTime: GroupingKind
@@ -548737,6 +549871,12 @@ type ProductCategory {
   """ChPvn/21444 (as enumeration)"""
   changedByProvenanceAsEnum: ProvenanceDomain
 
+  """[M] -/22351"""
+  memo: String
+
+  """[M] -/22400"""
+  hasMemo: Byte
+
   """ChDt/8459 + ChTm/8460 (datetime value)"""
   changedDateTime: DateTime
 
@@ -549413,6 +550553,9 @@ type ProductCategoryConnectionAggregate {
   """ChPvn/21444"""
   changedByProvenance: Int
 
+  """[M] -/22400"""
+  hasMemo: Byte
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -549479,6 +550622,12 @@ type ProductCategory_CountConnectionAggregate {
   """ChPvn/21444"""
   changedByProvenance: Int
 
+  """[M] -/22351"""
+  memo: Int
+
+  """[M] -/22400"""
+  hasMemo: Int
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -549532,6 +550681,9 @@ type ProductCategoryWithDateTimeConnectionAggregate {
 
   """ChPvn/21444"""
   changedByProvenance: Int
+
+  """[M] -/22400"""
+  hasMemo: Byte
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -551475,6 +552627,12 @@ type TaskJournal {
   """ChPvn/21540 (as enumeration)"""
   changedByProvenanceAsEnum: ProvenanceDomain
 
+  """[M] -/22363"""
+  memo: String
+
+  """[M] -/22412"""
+  hasMemo: Byte
+
   """ChDt/9116 + ChTm/9117 (datetime value)"""
   changedDateTime: DateTime
 
@@ -551680,6 +552838,9 @@ type TaskJournalConnectionAggregate {
 
   """ChPvn/21540"""
   changedByProvenance: Int
+
+  """[M] -/22412"""
+  hasMemo: Byte
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -551950,6 +553111,12 @@ type TaskJournal_CountConnectionAggregate {
 
   """ChPvn/21540"""
   changedByProvenance: Int
+
+  """[M] -/22363"""
+  memo: Int
+
+  """[M] -/22412"""
+  hasMemo: Int
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -552322,6 +553489,9 @@ type TaskJournalWithDateTimeConnectionAggregate {
 
   """ChPvn/21540"""
   changedByProvenance: Int
+
+  """[M] -/22412"""
+  hasMemo: Byte
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -552919,6 +554089,12 @@ input TaskJournal_GroupByType {
 
   """ChPvn/21540"""
   changedByProvenance: GroupingKind
+
+  """[M] -/22363"""
+  memo: GroupingKind
+
+  """[M] -/22412"""
+  hasMemo: GroupingKind
 
   """ChDt/9116 + ChTm/9117 (datetime value)"""
   changedDateTime: GroupingKind
@@ -740489,6 +741665,12 @@ type AssociateDistinct {
 
   """ChPvn/21214"""
   changedByProvenance: [Int]
+
+  """[M] -/22368"""
+  hasMemo: [Byte]
+
+  """[M] -/22418"""
+  memo: [String]
 }
 
 """
@@ -742389,6 +743571,12 @@ type AssociateInformationDistinct {
 
   """ChPvn/21224"""
   changedByProvenance: [Int]
+
+  """[M] -/22369"""
+  hasMemo: [Byte]
+
+  """[M] -/22419"""
+  memo: [String]
 }
 
 """A connection from an object to a list of objects of type Address."""
@@ -743032,6 +744220,12 @@ type AddressDistinct {
 
   """ChPvn/21226"""
   changedByProvenance: [Int]
+
+  """[M] -/22321"""
+  memo: [String]
+
+  """[M] -/22370"""
+  hasMemo: [Byte]
 }
 
 """
@@ -746114,6 +747308,12 @@ type OpenCustomerEntryDistinct {
 
   """ChPvn/21234"""
   changedByProvenance: [Int]
+
+  """[M] -/22322"""
+  memo: [String]
+
+  """[M] -/22371"""
+  hasMemo: [Byte]
 }
 
 """
@@ -748408,6 +749608,12 @@ type CustomerTransactionDistinct {
 
   """ChPvn/21236"""
   changedByProvenance: [Int]
+
+  """[M] -/22323"""
+  memo: [String]
+
+  """[M] -/22372"""
+  hasMemo: [Byte]
 }
 
 """
@@ -751108,6 +752314,12 @@ type CustomerDocumentDistinct {
 
   """ChPvn/21242"""
   changedByProvenance: [Int]
+
+  """[M] -/22324"""
+  memo: [String]
+
+  """[M] -/22373"""
+  hasMemo: [Byte]
 }
 
 """
@@ -753198,6 +754410,12 @@ type CustomerDocumentLineDistinct {
 
   """ChPvn/21244"""
   changedByProvenance: [Int]
+
+  """[M] -/22325"""
+  memo: [String]
+
+  """[M] -/22374"""
+  hasMemo: [Byte]
 }
 
 """
@@ -755143,6 +756361,12 @@ type OpenSupplierEntryDistinct {
 
   """ChPvn/21248"""
   changedByProvenance: [Int]
+
+  """[M] -/22326"""
+  memo: [String]
+
+  """[M] -/22375"""
+  hasMemo: [Byte]
 }
 
 """
@@ -756846,6 +758070,12 @@ type SupplierTransactionDistinct {
 
   """ChPvn/21250"""
   changedByProvenance: [Int]
+
+  """[M] -/22327"""
+  memo: [String]
+
+  """[M] -/22376"""
+  hasMemo: [Byte]
 }
 
 """
@@ -761812,6 +763042,12 @@ type GeneralLedgerAccountDistinct {
 
   """ChPvn/21276"""
   changedByProvenance: [Int]
+
+  """[M] -/22328"""
+  memo: [String]
+
+  """[M] -/22377"""
+  hasMemo: [Byte]
 }
 
 """
@@ -763943,6 +765179,12 @@ type GeneralLedgerTransactionDistinct {
 
   """ChPvn/21280"""
   changedByProvenance: [Int]
+
+  """[M] -/22329"""
+  memo: [String]
+
+  """[M] -/22378"""
+  hasMemo: [Byte]
 }
 
 """
@@ -777312,6 +778554,12 @@ type CapitalAssetDistinct {
 
   """ChPvn/21328"""
   changedByProvenance: [Int]
+
+  """[M] -/22330"""
+  memo: [String]
+
+  """[M] -/22379"""
+  hasMemo: [Byte]
 }
 
 """
@@ -778586,6 +779834,12 @@ type CapitalAssetTransactionDistinct {
 
   """ChPvn/21330"""
   changedByProvenance: [Int]
+
+  """[M] -/22331"""
+  memo: [String]
+
+  """[M] -/22380"""
+  hasMemo: [Byte]
 }
 
 """
@@ -784998,6 +786252,12 @@ type AppointmentDistinct {
 
   """ChPvn/21338"""
   changedByProvenance: [Int]
+
+  """[M] -/22332"""
+  memo: [String]
+
+  """[M] -/22381"""
+  hasMemo: [Byte]
 }
 
 """
@@ -786187,6 +787447,12 @@ type ResourceDistinct {
 
   """ChPvn/21346"""
   changedByProvenance: [Int]
+
+  """[M] -/22333"""
+  memo: [String]
+
+  """[M] -/22382"""
+  hasMemo: [Byte]
 }
 
 """
@@ -786669,6 +787935,12 @@ type ResourceReservationDistinct {
 
   """ChPvn/21348"""
   changedByProvenance: [Int]
+
+  """[M] -/22334"""
+  memo: [String]
+
+  """[M] -/22383"""
+  hasMemo: [Byte]
 }
 
 """
@@ -788259,6 +789531,12 @@ type TimeScheduleBalanceDistinct {
 
   """ChPvn/21354"""
   changedByProvenance: [Int]
+
+  """[M] -/22335"""
+  memo: [String]
+
+  """[M] -/22384"""
+  hasMemo: [Byte]
 }
 
 """A connection from an object to a list of objects of type Path."""
@@ -799211,6 +800489,12 @@ type OrgUnit1Distinct {
 
   """ChPvn/21390"""
   changedByProvenance: [Int]
+
+  """[M] -/22336"""
+  memo: [String]
+
+  """[M] -/22385"""
+  hasMemo: [Byte]
 }
 
 """A connection from an object to a list of objects of type OrgUnit2."""
@@ -800190,6 +801474,12 @@ type OrgUnit2Distinct {
 
   """ChPvn/21392"""
   changedByProvenance: [Int]
+
+  """[M] -/22337"""
+  memo: [String]
+
+  """[M] -/22386"""
+  hasMemo: [Byte]
 }
 
 """A connection from an object to a list of objects of type OrgUnit3."""
@@ -801169,6 +802459,12 @@ type OrgUnit3Distinct {
 
   """ChPvn/21394"""
   changedByProvenance: [Int]
+
+  """[M] -/22338"""
+  memo: [String]
+
+  """[M] -/22387"""
+  hasMemo: [Byte]
 }
 
 """A connection from an object to a list of objects of type OrgUnit4."""
@@ -802148,6 +803444,12 @@ type OrgUnit4Distinct {
 
   """ChPvn/21396"""
   changedByProvenance: [Int]
+
+  """[M] -/22339"""
+  memo: [String]
+
+  """[M] -/22388"""
+  hasMemo: [Byte]
 }
 
 """A connection from an object to a list of objects of type OrgUnit5."""
@@ -803127,6 +804429,12 @@ type OrgUnit5Distinct {
 
   """ChPvn/21398"""
   changedByProvenance: [Int]
+
+  """[M] -/22340"""
+  memo: [String]
+
+  """[M] -/22389"""
+  hasMemo: [Byte]
 }
 
 """A connection from an object to a list of objects of type OrgUnit6."""
@@ -804106,6 +805414,12 @@ type OrgUnit6Distinct {
 
   """ChPvn/21400"""
   changedByProvenance: [Int]
+
+  """[M] -/22341"""
+  memo: [String]
+
+  """[M] -/22390"""
+  hasMemo: [Byte]
 }
 
 """A connection from an object to a list of objects of type OrgUnit7."""
@@ -805079,6 +806393,12 @@ type OrgUnit7Distinct {
 
   """ChPvn/21402"""
   changedByProvenance: [Int]
+
+  """[M] -/22342"""
+  memo: [String]
+
+  """[M] -/22391"""
+  hasMemo: [Byte]
 }
 
 """A connection from an object to a list of objects of type OrgUnit8."""
@@ -806052,6 +807372,12 @@ type OrgUnit8Distinct {
 
   """ChPvn/21404"""
   changedByProvenance: [Int]
+
+  """[M] -/22343"""
+  memo: [String]
+
+  """[M] -/22392"""
+  hasMemo: [Byte]
 }
 
 """A connection from an object to a list of objects of type OrgUnit9."""
@@ -807025,6 +808351,12 @@ type OrgUnit9Distinct {
 
   """ChPvn/21406"""
   changedByProvenance: [Int]
+
+  """[M] -/22344"""
+  memo: [String]
+
+  """[M] -/22393"""
+  hasMemo: [Byte]
 }
 
 """A connection from an object to a list of objects of type OrgUnit10."""
@@ -808000,6 +809332,12 @@ type OrgUnit10Distinct {
 
   """ChPvn/21408"""
   changedByProvenance: [Int]
+
+  """[M] -/22345"""
+  memo: [String]
+
+  """[M] -/22394"""
+  hasMemo: [Byte]
 }
 
 """A connection from an object to a list of objects of type OrgUnit11."""
@@ -808975,6 +810313,12 @@ type OrgUnit11Distinct {
 
   """ChPvn/21410"""
   changedByProvenance: [Int]
+
+  """[M] -/22346"""
+  memo: [String]
+
+  """[M] -/22395"""
+  hasMemo: [Byte]
 }
 
 """A connection from an object to a list of objects of type OrgUnit12."""
@@ -809950,6 +811294,12 @@ type OrgUnit12Distinct {
 
   """ChPvn/21412"""
   changedByProvenance: [Int]
+
+  """[M] -/22347"""
+  memo: [String]
+
+  """[M] -/22396"""
+  hasMemo: [Byte]
 }
 
 """A connection from an object to a list of objects of type ResponseType."""
@@ -813110,6 +814460,12 @@ type ProductDistinct {
 
   """StProdUn/21821"""
   defaultProductionUnit: [Int]
+
+  """[M] -/22348"""
+  memo: [String]
+
+  """[M] -/22397"""
+  hasMemo: [Byte]
 }
 
 """
@@ -814273,6 +815629,12 @@ type StructureDistinct {
 
   """ChPvn/21430"""
   changedByProvenance: [Int]
+
+  """[M] -/22349"""
+  memo: [String]
+
+  """[M] -/22398"""
+  hasMemo: [Byte]
 }
 
 """
@@ -815028,6 +816390,12 @@ type DeliveryAlternativeDistinct {
 
   """ChPvn/21432"""
   changedByProvenance: [Int]
+
+  """[M] -/22350"""
+  memo: [String]
+
+  """[M] -/22399"""
+  hasMemo: [Byte]
 }
 
 """
@@ -818873,6 +820241,12 @@ type ProductCategoryDistinct {
 
   """ChPvn/21444"""
   changedByProvenance: [Int]
+
+  """[M] -/22351"""
+  memo: [String]
+
+  """[M] -/22400"""
+  hasMemo: [Byte]
 }
 
 """
@@ -824165,6 +825539,12 @@ type StockBalanceDistinct {
 
   """ChPvn/21462"""
   changedByProvenance: [Int]
+
+  """[M] -/22352"""
+  memo: [String]
+
+  """[M] -/22401"""
+  hasMemo: [Byte]
 }
 
 """A connection from an object to a list of objects of type StockChange."""
@@ -826127,6 +827507,12 @@ type ShipmentDistinct {
 
   """[S(8)] DdsVerNo/21818"""
   ddsVerificationNumber: [String]
+
+  """[M] -/22353"""
+  memo: [String]
+
+  """[M] -/22402"""
+  hasMemo: [Byte]
 }
 
 """A connection from an object to a list of objects of type Order."""
@@ -829143,6 +830529,12 @@ type OrderDistinct {
 
   """SumDtyFr/22026"""
   sumDutyFreeAmount: [Decimal]
+
+  """[M] -/22354"""
+  memo: [String]
+
+  """[M] -/22403"""
+  hasMemo: [Byte]
 }
 
 """A connection from an object to a list of objects of type OrderNote."""
@@ -833165,6 +834557,12 @@ type OrderLineDistinct {
 
   """ProdAltNo/22075"""
   productAlternativeNo: [Int]
+
+  """[M] -/22355"""
+  memo: [String]
+
+  """[M] -/22404"""
+  hasMemo: [Byte]
 }
 
 """
@@ -839700,6 +841098,12 @@ type ProductTransactionDistinct {
 
   """[S(8)] DdsVerNo/21810"""
   ddsVerificationNumber: [String]
+
+  """[M] -/22356"""
+  memo: [String]
+
+  """[M] -/22405"""
+  hasMemo: [Byte]
 }
 
 """
@@ -842561,6 +843965,12 @@ type ProductTransaction2Distinct {
 
   """[S(8)] DdsVerNo/21812"""
   ddsVerificationNumber: [String]
+
+  """[M] -/22357"""
+  memo: [String]
+
+  """[M] -/22406"""
+  hasMemo: [Byte]
 }
 
 """
@@ -845437,6 +846847,12 @@ type OrderDocumentDistinct {
 
   """ChPvn/21500"""
   changedByProvenance: [Int]
+
+  """[M] -/22358"""
+  memo: [String]
+
+  """[M] -/22407"""
+  hasMemo: [Byte]
 }
 
 """
@@ -849868,6 +851284,12 @@ type OrderDocumentLineDistinct {
 
   """[S(8)] DdsVerNo/21808"""
   ddsVerificationNumber: [String]
+
+  """[M] -/22359"""
+  memo: [String]
+
+  """[M] -/22408"""
+  hasMemo: [Byte]
 }
 
 """
@@ -853274,6 +854696,12 @@ type BudgetLineDistinct {
 
   """ChPvn/21524"""
   changedByProvenance: [Int]
+
+  """[M] -/22360"""
+  memo: [String]
+
+  """[M] -/22409"""
+  hasMemo: [Byte]
 }
 
 """A connection from an object to a list of objects of type Batch."""
@@ -856063,6 +857491,12 @@ type VoucherDistinct {
 
   """IcPstAltNo/22100"""
   intercompanyPostingAlternativeNo: [Int]
+
+  """[M] -/22361"""
+  memo: [String]
+
+  """[M] -/22410"""
+  hasMemo: [Byte]
 }
 
 """
@@ -859837,6 +861271,12 @@ type UpdatedVoucherDistinct {
 
   """IcPstAltNo/22101"""
   intercompanyPostingAlternativeNo: [Int]
+
+  """[M] -/22362"""
+  memo: [String]
+
+  """[M] -/22411"""
+  hasMemo: [Byte]
 }
 
 """
@@ -861510,6 +862950,12 @@ type TaskJournalDistinct {
 
   """ChPvn/21540"""
   changedByProvenance: [Int]
+
+  """[M] -/22363"""
+  memo: [String]
+
+  """[M] -/22412"""
+  hasMemo: [Byte]
 }
 
 """
@@ -864281,6 +865727,12 @@ type CompanyInformationDistinct {
 
   """ChPvn/21542"""
   changedByProvenance: [Int]
+
+  """[M] -/22364"""
+  memo: [String]
+
+  """[M] -/22413"""
+  hasMemo: [Byte]
 }
 
 """
@@ -879743,6 +881195,12 @@ type FreeInformation1Distinct {
 
   """ChPvn/21622"""
   changedByProvenance: [Int]
+
+  """[M] -/22365"""
+  memo: [String]
+
+  """[M] -/22414"""
+  hasMemo: [Byte]
 }
 
 """
@@ -881443,6 +882901,12 @@ type FreeInformation2Distinct {
 
   """ChPvn/21624"""
   changedByProvenance: [Int]
+
+  """[M] -/22366"""
+  memo: [String]
+
+  """[M] -/22415"""
+  hasMemo: [Byte]
 }
 
 """
@@ -883143,6 +884607,12 @@ type FreeInformation3Distinct {
 
   """ChPvn/21626"""
   changedByProvenance: [Int]
+
+  """[M] -/22367"""
+  memo: [String]
+
+  """[M] -/22416"""
+  hasMemo: [Byte]
 }
 
 """
@@ -1023540,12 +1025010,6 @@ type DocumentProcessings {
     filter: FilterExpression_Document
   ): DocumentProcessings_OrderMatchOnTotals
 
-  """Uploads the selected document(s) to File Service"""
-  uploadToFileService(
-    """An object that defines the filter for the processing"""
-    filter: FilterExpression_Document
-  ): DocumentProcessings_UploadToFileService
-
   """Upload documents and connect them to your transaction"""
   attachDocuments(
     """An object that defines the filter for the processing"""
@@ -1023611,10 +1025075,6 @@ type DocumentProcessings_OrderMatchOnTotals {
   succeeded: Boolean
 }
 
-type DocumentProcessings_UploadToFileService {
-  succeeded: Boolean
-}
-
 type DocumentProcessings_AttachDocuments {
   succeeded: Boolean
 }
@@ -1023632,6 +1025092,7 @@ input DocumentProcessings_AttachDocuments_Files_Ppn {
   inUserContainer: Byte
   fileBytes: String
   fileDescription: String
+  uploadSessionId: String
 }
 
 type DocumentProcessings_ViewDocuments {
@@ -1028773,19 +1030234,6 @@ type FileArchiveProcessings {
     """An object that defines the filter for the processing"""
     filter: FilterExpression_FileArchive
   ): FileArchiveProcessings_GetDownloadLink
-
-  """"""
-  attachFile(
-    """An object that defines the filter for the processing"""
-    filter: FilterExpression_FileArchive
-    args: FileArchiveProcessings_AttachFile_Parameters
-  ): FileArchiveProcessings_AttachFile
-
-  """"""
-  deleteOrphanedFileArchiveRows(
-    """An object that defines the filter for the processing"""
-    filter: FilterExpression_FileArchive
-  ): FileArchiveProcessings_DeleteOrphanedFileArchiveRows
 }
 
 type FileArchiveProcessings_DocumentStorageUpload {
@@ -1028821,34 +1030269,6 @@ type FileArchiveProcessings_GetDownloadLink_Items {
 type FileArchiveProcessings_GetDownloadLink_Items_Links {
   fileNo: Int
   fileLink: String
-}
-
-type FileArchiveProcessings_AttachFile {
-  succeeded: Boolean
-  files: [FileArchiveProcessings_AttachFile_Files]
-}
-
-type FileArchiveProcessings_AttachFile_Files {
-  fileNo: Int
-  name: String
-  fileServiceFileId: String
-}
-
-input FileArchiveProcessings_AttachFile_Parameters {
-  files: [FileArchiveProcessings_AttachFile_Files_Ppn]
-}
-
-input FileArchiveProcessings_AttachFile_Files_Ppn {
-  fileName: String
-  fileType: Int
-  fileTypeAsEnum: IncomingAccountingDocumentAttachmentTypeDomain
-  fileServicePath: String
-  inUserContainer: Byte
-  fileBytes: String
-}
-
-type FileArchiveProcessings_DeleteOrphanedFileArchiveRows {
-  succeeded: Boolean
 }
 
 type ApprovalTaskProcessings {
