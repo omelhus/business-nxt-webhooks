@@ -47794,6 +47794,8 @@ input FilterExpression_Product {
   changedByProvenanceAsEnum: Product_ChangedByProvenance_ProvenanceDomain_FilterClause
   defaultPurchaseUnit: Int32_FilterClause
   defaultProductionUnit: Int32_FilterClause
+  quantityPerPurchaseUnit: Decimal_FilterClause
+  quantityPerProductionUnit: Decimal_FilterClause
   changedDateTime: DateTime_FilterClause
   changedDateTimeTZ: DateTime_FilterClause
   createdDateTime: DateTime_FilterClause
@@ -83412,6 +83414,12 @@ input Product_GroupByType {
 
   """[M] -/22397"""
   hasMemo: GroupingKind
+
+  """PurcUnRt/22424"""
+  quantityPerPurchaseUnit: GroupingKind
+
+  """ProdUnRt/22425"""
+  quantityPerProductionUnit: GroupingKind
 
   """ChDt/2603 + ChTmms/16616 (datetime value)"""
   changedDateTime: GroupingKind
@@ -121704,6 +121712,8 @@ input Product_HavingType {
   changedByProvenanceAsEnum: Product_ChangedByProvenance_ProvenanceDomain_FilterClause
   defaultPurchaseUnit: Int32_FilterClause
   defaultProductionUnit: Int32_FilterClause
+  quantityPerPurchaseUnit: Decimal_FilterClause
+  quantityPerProductionUnit: Decimal_FilterClause
 
   """A node for computing the sum aggregate."""
   _sum: HavingExpression_Product
@@ -122087,6 +122097,8 @@ input HavingExpression_Product {
   changedByProvenance: Int32_AggregateFilterClause
   defaultPurchaseUnit: Int32_AggregateFilterClause
   defaultProductionUnit: Int32_AggregateFilterClause
+  quantityPerPurchaseUnit: Decimal_AggregateFilterClause
+  quantityPerProductionUnit: Decimal_AggregateFilterClause
 
   """Extensions for aggregate expression"""
   extensions: HavingColumnExtension
@@ -122231,6 +122243,8 @@ input CountHavingExpression_Product {
   changedByProvenance: Int32_CountAggregateFilterClause
   defaultPurchaseUnit: Int32_CountAggregateFilterClause
   defaultProductionUnit: Int32_CountAggregateFilterClause
+  quantityPerPurchaseUnit: Int32_CountAggregateFilterClause
+  quantityPerProductionUnit: Int32_CountAggregateFilterClause
 
   """Extensions for aggregate expression"""
   extensions: HavingColumnExtension
@@ -210295,6 +210309,57 @@ type PaymentLine {
     having: PaymentLineAllocation_HavingType
   ): PaymentLine_PaymentLineAllocation_via_PaymentLine_Connection
 
+  """A field for accessing the data from the table `PaymentLineAllocation`"""
+  joindown_PaymentLineAllocation_via_AgainstPaymentLine(
+    """An object that defines the filter for the search"""
+    filter: FilterExpression_PaymentLineAllocation
+
+    """If true, only distinct values will be returned."""
+    distinct: Boolean
+
+    """The number of items to skip before retrieving others."""
+    skip: Int
+
+    """The maximum number of items to return for forward pagination."""
+    first: Int
+
+    """The maximum number of items to return for backward pagination."""
+    last: Int
+
+    """
+    The cursor of the last item in the previous page. Used for forward pagination only.
+    """
+    after: String
+
+    """Include the record indicated by the after cursor."""
+    includeAfter: Boolean
+
+    """
+    The cursor of the first item in the next page. User for backward pagination only.
+    """
+    before: String
+
+    """Include the record indicated by the before cursor."""
+    includeBefore: Boolean
+
+    """
+    Performs the query in an unoptimized way. Should be used for queries that fetch nested data from a one-to-many relation.
+    """
+    unoptimized: Boolean
+
+    """[Deprecated] An object that defines the sort order for the results"""
+    sortOrder: OrderBy_PaymentLineAllocation
+
+    """The list of columns to order by"""
+    orderBy: [OrderBy_PaymentLineAllocation!]
+
+    """The list of columns to group by"""
+    groupBy: [PaymentLineAllocation_GroupByType!]
+
+    """Filter expression for aggregaged columns"""
+    having: PaymentLineAllocation_HavingType
+  ): PaymentLine_PaymentLineAllocation_via_AgainstPaymentLine_Connection
+
   """
   A one-to-one relation, "Payment" (1242), from "PaymentLine" (table "BPmtLn" (190), columns {BPmtNo, 6936}) to "Payment" (table "BPmt" (189), columns {BPmtNo, 6919}).
   """
@@ -211251,6 +211316,11 @@ type PaymentLineAllocation {
   A one-to-one relation, "PaymentLine" (4105), from "PaymentLineAllocation" (table "BPmtLnAlloc" (478), columns {BPmtNo, 21780}{LnNo, 21781}) to "PaymentLine" (table "BPmtLn" (190), columns {BPmtNo, 6936}{LnNo, 6937}).
   """
   joinup_PaymentLine: PaymentLine
+
+  """
+  A one-to-one relation, "AgainstPaymentLine" (4198), from "PaymentLineAllocation" (table "BPmtLnAlloc" (478), columns {BPmtNo, 21780}{AgJNo, 21782}{AgEntNo, 21783}) to "PaymentLine" (table "BPmtLn" (190), columns {BPmtNo, 6936}{JNo, 6944}{EntNo, 6945}).
+  """
+  joinup_PaymentLine_via_AgainstPaymentLine: PaymentLine
 }
 
 """
@@ -211560,6 +211630,9 @@ input FilterExpression_PaymentLineAllocation {
 
   """Filter on the related PaymentLine records"""
   joinup_PaymentLine: FilterExpression_PaymentLine
+
+  """Filter on the related PaymentLine records"""
+  joinup_PaymentLine_via_AgainstPaymentLine: FilterExpression_PaymentLine
 }
 
 input PaymentLineAllocation_EditStatus_EditStatusDomain_FilterClause {
@@ -211946,6 +212019,9 @@ input PaymentLineAllocation_GroupByType {
 
   """Group by a column on the related PaymentLine records"""
   joinup_PaymentLine: PaymentLine_GroupByType
+
+  """Group by a column on the related PaymentLine records"""
+  joinup_PaymentLine_via_AgainstPaymentLine: PaymentLine_GroupByType
 }
 
 """Table "BPmtLn" (190)."""
@@ -212381,6 +212457,11 @@ input PaymentLineAllocation_HavingType {
   Filter the grouped result by a column or aggregate on the related PaymentLine records
   """
   joinup_PaymentLine: PaymentLine_HavingType
+
+  """
+  Filter the grouped result by a column or aggregate on the related PaymentLine records
+  """
+  joinup_PaymentLine_via_AgainstPaymentLine: PaymentLine_HavingType
   _and: [PaymentLineAllocation_HavingType]
   _or: [PaymentLineAllocation_HavingType]
 }
@@ -212883,6 +212964,22 @@ input CountHavingExpression_PaymentLine {
 
   """Extensions for aggregate expression"""
   extensions: HavingColumnExtension
+}
+
+"""
+A connection from an object to a list of objects of type PaymentLineAllocation.
+"""
+type PaymentLine_PaymentLineAllocation_via_AgainstPaymentLine_Connection {
+  """
+  A count of the total number of objects in this connection, ignoring pagination. This allows a client to fetch a given number of objects by passing that as the argument to `first`, then fetch the total count so it could display "N of Total". In cases where we employ infinite scrolling or don't have an exact count of entries, this field will return `null`.
+  """
+  totalCount: Int
+
+  """Information to aid in pagination."""
+  pageInfo: PageInfo!
+
+  """Array of rows returned by the query operation."""
+  items: [PaymentLineAllocation]
 }
 
 """Table "BPmt" (189)."""
@@ -319763,6 +319860,12 @@ type Product {
   """[M] -/22397"""
   hasMemo: Byte
 
+  """PurcUnRt/22424"""
+  quantityPerPurchaseUnit: Decimal
+
+  """ProdUnRt/22425"""
+  quantityPerProductionUnit: Decimal
+
   """ChDt/2603 + ChTmms/16616 (datetime value)"""
   changedDateTime: DateTime
 
@@ -323857,6 +323960,12 @@ type ProductConnectionAggregate {
   """[M] -/22397"""
   hasMemo: Byte
 
+  """PurcUnRt/22424"""
+  quantityPerPurchaseUnit: Decimal
+
+  """ProdUnRt/22425"""
+  quantityPerProductionUnit: Decimal
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -324244,6 +324353,12 @@ type Product_CountConnectionAggregate {
   """[M] -/22397"""
   hasMemo: Int
 
+  """PurcUnRt/22424"""
+  quantityPerPurchaseUnit: Int
+
+  """ProdUnRt/22425"""
+  quantityPerProductionUnit: Int
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -324534,6 +324649,12 @@ type ProductWithDateTimeConnectionAggregate {
 
   """[M] -/22397"""
   hasMemo: Byte
+
+  """PurcUnRt/22424"""
+  quantityPerPurchaseUnit: Decimal
+
+  """ProdUnRt/22425"""
+  quantityPerProductionUnit: Decimal
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -344227,6 +344348,9 @@ enum OrderProcessing3Domain {
 
   """Dec=512, Hex=200"""
   OrderMatchOnTotalsOrderBooking
+
+  """Dec=4096, Hex=1000"""
+  FillInProductAlternativesAutomatically
 }
 
 """Domain Accounting processing"""
@@ -396739,6 +396863,18 @@ type SupplierContractLog {
   """RsnCd/22269 (as enumeration)"""
   reasonAsEnum: SupplierContractLogReasonDomain
 
+  """FromAmt/22420"""
+  fromAmount: Decimal
+
+  """ToAmt/22421"""
+  toAmount: Decimal
+
+  """[S(40)] ContrInvoRef/22422"""
+  contractInvoiceReference: String
+
+  """[S(240)] InvRef/22423"""
+  invoiceReference: String
+
   """ChDt/21939 + ChTm/21940 (datetime value)"""
   changedDateTime: DateTime
 
@@ -396939,6 +397075,12 @@ type SupplierContractLogConnectionAggregate {
   """RsnCd/22269"""
   reason: Byte
 
+  """FromAmt/22420"""
+  fromAmount: Decimal
+
+  """ToAmt/22421"""
+  toAmount: Decimal
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -397010,6 +397152,18 @@ type SupplierContractLog_CountConnectionAggregate {
 
   """RsnCd/22269"""
   reason: Int
+
+  """FromAmt/22420"""
+  fromAmount: Int
+
+  """ToAmt/22421"""
+  toAmount: Int
+
+  """[S(40)] ContrInvoRef/22422"""
+  contractInvoiceReference: Int
+
+  """[S(240)] InvRef/22423"""
+  invoiceReference: Int
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -397086,6 +397240,12 @@ type SupplierContractLogWithDateTimeConnectionAggregate {
   """RsnCd/22269"""
   reason: Byte
 
+  """FromAmt/22420"""
+  fromAmount: Decimal
+
+  """ToAmt/22421"""
+  toAmount: Decimal
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -397135,6 +397295,10 @@ input FilterExpression_SupplierContractLog {
   supplierContractLogNo: Int32_FilterClause
   reason: Int8_FilterClause
   reasonAsEnum: SupplierContractLog_Reason_SupplierContractLogReasonDomain_FilterClause
+  fromAmount: Decimal_FilterClause
+  toAmount: Decimal_FilterClause
+  contractInvoiceReference: LimitedString_FilterClause
+  invoiceReference: LimitedString_FilterClause
   changedDateTime: DateTime_FilterClause
   changedDateTimeTZ: DateTime_FilterClause
   createdDateTime: DateTime_FilterClause
@@ -397224,6 +397388,10 @@ input OrderBy_SupplierContractLog {
   """This field is indexed - sorting by it is fast."""
   supplierContractLogNo: SortOrder
   reason: SortOrder
+  fromAmount: SortOrder
+  toAmount: SortOrder
+  contractInvoiceReference: SortOrder
+  invoiceReference: SortOrder
 
   """Extension fields"""
   extensions: SortColumnExtension
@@ -397323,6 +397491,18 @@ input SupplierContractLog_GroupByType {
   """RsnCd/22269"""
   reason: GroupingKind
 
+  """FromAmt/22420"""
+  fromAmount: GroupingKind
+
+  """ToAmt/22421"""
+  toAmount: GroupingKind
+
+  """[S(40)] ContrInvoRef/22422"""
+  contractInvoiceReference: GroupingKind
+
+  """[S(240)] InvRef/22423"""
+  invoiceReference: GroupingKind
+
   """ChDt/21939 + ChTm/21940 (datetime value)"""
   changedDateTime: GroupingKind
 
@@ -397390,6 +397570,10 @@ input SupplierContractLog_HavingType {
   supplierContractLogNo: Int32_FilterClause
   reason: Int8_FilterClause
   reasonAsEnum: SupplierContractLog_Reason_SupplierContractLogReasonDomain_FilterClause
+  fromAmount: Decimal_FilterClause
+  toAmount: Decimal_FilterClause
+  contractInvoiceReference: LimitedString_FilterClause
+  invoiceReference: LimitedString_FilterClause
 
   """A node for computing the sum aggregate."""
   _sum: HavingExpression_SupplierContractLog
@@ -397498,6 +397682,10 @@ input HavingExpression_SupplierContractLog {
   changedByProvenance: Int32_AggregateFilterClause
   supplierContractLogNo: Int32_AggregateFilterClause
   reason: Int8_AggregateFilterClause
+  fromAmount: Decimal_AggregateFilterClause
+  toAmount: Decimal_AggregateFilterClause
+  contractInvoiceReference: LimitedString_AggregateFilterClause
+  invoiceReference: LimitedString_AggregateFilterClause
 
   """Extensions for aggregate expression"""
   extensions: HavingColumnExtension
@@ -397526,6 +397714,10 @@ input CountHavingExpression_SupplierContractLog {
   changedByProvenance: Int32_CountAggregateFilterClause
   supplierContractLogNo: Int32_CountAggregateFilterClause
   reason: Int32_CountAggregateFilterClause
+  fromAmount: Int32_CountAggregateFilterClause
+  toAmount: Int32_CountAggregateFilterClause
+  contractInvoiceReference: Int32_CountAggregateFilterClause
+  invoiceReference: Int32_CountAggregateFilterClause
 
   """Extensions for aggregate expression"""
   extensions: HavingColumnExtension
@@ -494183,6 +494375,8 @@ input OrderBy_Product {
   changedByProvenance: SortOrder
   defaultPurchaseUnit: SortOrder
   defaultProductionUnit: SortOrder
+  quantityPerPurchaseUnit: SortOrder
+  quantityPerProductionUnit: SortOrder
 
   """Extension fields"""
   extensions: SortColumnExtension
@@ -813380,6 +813574,12 @@ type ProductAggregate {
 
   """StProdUn/21821"""
   defaultProductionUnit: Int
+
+  """PurcUnRt/22424"""
+  quantityPerPurchaseUnit: Decimal
+
+  """ProdUnRt/22425"""
+  quantityPerProductionUnit: Decimal
 }
 
 """Table "Prod" (114)."""
@@ -813743,6 +813943,12 @@ type Product_CountAggregate {
 
   """StProdUn/21821"""
   defaultProductionUnit: Int
+
+  """PurcUnRt/22424"""
+  quantityPerPurchaseUnit: Int
+
+  """ProdUnRt/22425"""
+  quantityPerProductionUnit: Int
 }
 
 """Table "Prod" (114)."""
@@ -814016,6 +814222,12 @@ type ProductWithDateTimeAggregate {
 
   """StProdUn/21821"""
   defaultProductionUnit: Int
+
+  """PurcUnRt/22424"""
+  quantityPerPurchaseUnit: Decimal
+
+  """ProdUnRt/22425"""
+  quantityPerProductionUnit: Decimal
 }
 
 """Table "Prod" (114)."""
@@ -814466,6 +814678,12 @@ type ProductDistinct {
 
   """[M] -/22397"""
   hasMemo: [Byte]
+
+  """PurcUnRt/22424"""
+  quantityPerPurchaseUnit: [Decimal]
+
+  """ProdUnRt/22425"""
+  quantityPerProductionUnit: [Decimal]
 }
 
 """
@@ -916024,6 +916242,12 @@ type SupplierContractLogAggregate {
 
   """RsnCd/22269"""
   reason: Byte
+
+  """FromAmt/22420"""
+  fromAmount: Decimal
+
+  """ToAmt/22421"""
+  toAmount: Decimal
 }
 
 """Table "SupContrLog" (483)."""
@@ -916093,6 +916317,18 @@ type SupplierContractLog_CountAggregate {
 
   """RsnCd/22269"""
   reason: Int
+
+  """FromAmt/22420"""
+  fromAmount: Int
+
+  """ToAmt/22421"""
+  toAmount: Int
+
+  """[S(40)] ContrInvoRef/22422"""
+  contractInvoiceReference: Int
+
+  """[S(240)] InvRef/22423"""
+  invoiceReference: Int
 }
 
 """Table "SupContrLog" (483)."""
@@ -916165,6 +916401,12 @@ type SupplierContractLogWithDateTimeAggregate {
 
   """RsnCd/22269"""
   reason: Byte
+
+  """FromAmt/22420"""
+  fromAmount: Decimal
+
+  """ToAmt/22421"""
+  toAmount: Decimal
 }
 
 """Table "SupContrLog" (483)."""
@@ -916249,6 +916491,18 @@ type SupplierContractLogDistinct {
 
   """RsnCd/22269"""
   reason: [Byte]
+
+  """FromAmt/22420"""
+  fromAmount: [Decimal]
+
+  """ToAmt/22421"""
+  toAmount: [Decimal]
+
+  """[S(40)] ContrInvoRef/22422"""
+  contractInvoiceReference: [String]
+
+  """[S(240)] InvRef/22423"""
+  invoiceReference: [String]
 }
 
 """
@@ -978654,6 +978908,9 @@ input Associate_Input {
   """CorpCompNo/20789"""
   corporateCompanyNo: Long
 
+  """[M] -/22418"""
+  memo: String
+
   """List of extension column values"""
   extensions: [InputValueExtension]
   _suggest: Suggest_Associate_Input
@@ -979823,6 +980080,9 @@ input AssociateInformation_Insert_Input {
   """MemoNo/19203"""
   memoNo: Int
 
+  """[M] -/22419"""
+  memo: String
+
   """List of extension column values"""
   extensions: [InputValueExtension]
   _suggest: Suggest_AssociateInformation_Input
@@ -979949,6 +980209,9 @@ input AssociateInformation_Input {
 
   """MemoNo/19203"""
   memoNo: Int
+
+  """[M] -/22419"""
+  memo: String
 
   """List of extension column values"""
   extensions: [InputValueExtension]
@@ -980126,6 +980389,9 @@ input Address_Input {
 
   """MemoNo/19204"""
   memoNo: Int
+
+  """[M] -/22321"""
+  memo: String
 
   """List of extension column values"""
   extensions: [InputValueExtension]
@@ -980812,6 +981078,9 @@ input OpenCustomerEntry_Input {
   """CorpCompNo/20788"""
   corporateCompanyNo: Long
 
+  """[M] -/22322"""
+  memo: String
+
   """List of extension column values"""
   extensions: [InputValueExtension]
 }
@@ -981066,6 +981335,9 @@ input CustomerTransaction_Input {
 
   """CorpCompNo/20721"""
   corporateCompanyNo: Long
+
+  """[M] -/22323"""
+  memo: String
 
   """List of extension column values"""
   extensions: [InputValueExtension]
@@ -981385,6 +981657,9 @@ input OpenSupplierEntry_Input {
   """CorpCompNo/20724"""
   corporateCompanyNo: Long
 
+  """[M] -/22326"""
+  memo: String
+
   """List of extension column values"""
   extensions: [InputValueExtension]
 }
@@ -981582,6 +981857,9 @@ input SupplierTransaction_Input {
 
   """CorpCompNo/20725"""
   corporateCompanyNo: Long
+
+  """[M] -/22327"""
+  memo: String
 
   """List of extension column values"""
   extensions: [InputValueExtension]
@@ -982529,6 +982807,9 @@ input GeneralLedgerAccount_Input {
   """CorpCompIdProc/20875 (as enumeration)"""
   corporateCompanyIdProcessingAsEnum: CorporateCompanyIdProcessingDomain
 
+  """[M] -/22328"""
+  memo: String
+
   """List of extension column values"""
   extensions: [InputValueExtension]
   _suggest: Suggest_GeneralLedgerAccount_Input
@@ -983163,6 +983444,9 @@ input GeneralLedgerTransaction_Input {
 
   """CorpCompNo/20729"""
   corporateCompanyNo: Long
+
+  """[M] -/22329"""
+  memo: String
 
   """List of extension column values"""
   extensions: [InputValueExtension]
@@ -984166,6 +984450,9 @@ input CapitalAsset_Input {
   """CorpCompNo/20742"""
   corporateCompanyNo: Long
 
+  """[M] -/22330"""
+  memo: String
+
   """List of extension column values"""
   extensions: [InputValueExtension]
   _suggest: Suggest_CapitalAsset_Input
@@ -984475,6 +984762,9 @@ input CapitalAssetTransaction_Input {
 
   """CorpCompNo/20743"""
   corporateCompanyNo: Long
+
+  """[M] -/22331"""
+  memo: String
 
   """List of extension column values"""
   extensions: [InputValueExtension]
@@ -985027,6 +985317,9 @@ input Appointment_Insert_Input {
 
   """CorpCompNo/20746"""
   corporateCompanyNo: Long
+
+  """[M] -/22332"""
+  memo: String
 
   """List of extension column values"""
   extensions: [InputValueExtension]
@@ -985899,6 +986192,9 @@ input Appointment_Input {
   """CorpCompNo/20746"""
   corporateCompanyNo: Long
 
+  """[M] -/22332"""
+  memo: String
+
   """List of extension column values"""
   extensions: [InputValueExtension]
 }
@@ -986207,6 +986503,9 @@ input Resource_Input {
   """CorpCompNo/20747"""
   corporateCompanyNo: Long
 
+  """[M] -/22333"""
+  memo: String
+
   """List of extension column values"""
   extensions: [InputValueExtension]
   _suggest: Suggest_Resource_Input
@@ -986379,6 +986678,9 @@ input ResourceReservation_Insert_Input {
   """CorpCompNo/20748"""
   corporateCompanyNo: Long
 
+  """[M] -/22334"""
+  memo: String
+
   """List of extension column values"""
   extensions: [InputValueExtension]
   _suggest: Suggest_ResourceReservation_Input
@@ -986514,6 +986816,9 @@ input ResourceReservation_Input {
 
   """CorpCompNo/20748"""
   corporateCompanyNo: Long
+
+  """[M] -/22334"""
+  memo: String
 
   """List of extension column values"""
   extensions: [InputValueExtension]
@@ -987117,6 +987422,9 @@ input TimeScheduleBalance_Insert_Input {
   """MemoNo/19219"""
   memoNo: Int
 
+  """[M] -/22335"""
+  memo: String
+
   """List of extension column values"""
   extensions: [InputValueExtension]
   _suggest: Suggest_TimeScheduleBalance_Input
@@ -987297,6 +987605,9 @@ input TimeScheduleBalance_Input {
 
   """MemoNo/19219"""
   memoNo: Int
+
+  """[M] -/22335"""
+  memo: String
 
   """List of extension column values"""
   extensions: [InputValueExtension]
@@ -988742,6 +989053,9 @@ input OrgUnit1_Input {
   """CorpCompNo/20750"""
   corporateCompanyNo: Long
 
+  """[M] -/22336"""
+  memo: String
+
   """List of extension column values"""
   extensions: [InputValueExtension]
   _suggest: Suggest_OrgUnit1_Input
@@ -989198,6 +989512,9 @@ input OrgUnit2_Input {
 
   """CorpCompNo/20751"""
   corporateCompanyNo: Long
+
+  """[M] -/22337"""
+  memo: String
 
   """List of extension column values"""
   extensions: [InputValueExtension]
@@ -989656,6 +989973,9 @@ input OrgUnit3_Input {
   """CorpCompNo/20752"""
   corporateCompanyNo: Long
 
+  """[M] -/22338"""
+  memo: String
+
   """List of extension column values"""
   extensions: [InputValueExtension]
   _suggest: Suggest_OrgUnit3_Input
@@ -990112,6 +990432,9 @@ input OrgUnit4_Input {
 
   """CorpCompNo/20753"""
   corporateCompanyNo: Long
+
+  """[M] -/22339"""
+  memo: String
 
   """List of extension column values"""
   extensions: [InputValueExtension]
@@ -990570,6 +990893,9 @@ input OrgUnit5_Input {
   """CorpCompNo/20754"""
   corporateCompanyNo: Long
 
+  """[M] -/22340"""
+  memo: String
+
   """List of extension column values"""
   extensions: [InputValueExtension]
   _suggest: Suggest_OrgUnit5_Input
@@ -991026,6 +991352,9 @@ input OrgUnit6_Input {
 
   """CorpCompNo/20755"""
   corporateCompanyNo: Long
+
+  """[M] -/22341"""
+  memo: String
 
   """List of extension column values"""
   extensions: [InputValueExtension]
@@ -991484,6 +991813,9 @@ input OrgUnit7_Input {
   """CorpCompNo/20756"""
   corporateCompanyNo: Long
 
+  """[M] -/22342"""
+  memo: String
+
   """List of extension column values"""
   extensions: [InputValueExtension]
   _suggest: Suggest_OrgUnit7_Input
@@ -991934,6 +992266,9 @@ input OrgUnit8_Input {
 
   """CorpCompNo/20757"""
   corporateCompanyNo: Long
+
+  """[M] -/22343"""
+  memo: String
 
   """List of extension column values"""
   extensions: [InputValueExtension]
@@ -992386,6 +992721,9 @@ input OrgUnit9_Input {
   """CorpCompNo/20758"""
   corporateCompanyNo: Long
 
+  """[M] -/22344"""
+  memo: String
+
   """List of extension column values"""
   extensions: [InputValueExtension]
   _suggest: Suggest_OrgUnit9_Input
@@ -992836,6 +993174,9 @@ input OrgUnit10_Input {
 
   """CorpCompNo/20759"""
   corporateCompanyNo: Long
+
+  """[M] -/22345"""
+  memo: String
 
   """List of extension column values"""
   extensions: [InputValueExtension]
@@ -993288,6 +993629,9 @@ input OrgUnit11_Input {
   """CorpCompNo/20760"""
   corporateCompanyNo: Long
 
+  """[M] -/22346"""
+  memo: String
+
   """List of extension column values"""
   extensions: [InputValueExtension]
   _suggest: Suggest_OrgUnit11_Input
@@ -993738,6 +994082,9 @@ input OrgUnit12_Input {
 
   """CorpCompNo/20761"""
   corporateCompanyNo: Long
+
+  """[M] -/22347"""
+  memo: String
 
   """List of extension column values"""
   extensions: [InputValueExtension]
@@ -994981,6 +995328,15 @@ input Product_Input {
   """StProdUn/21821"""
   defaultProductionUnit: Int
 
+  """[M] -/22348"""
+  memo: String
+
+  """PurcUnRt/22424"""
+  quantityPerPurchaseUnit: Decimal
+
+  """ProdUnRt/22425"""
+  quantityPerProductionUnit: Decimal
+
   """List of extension column values"""
   extensions: [InputValueExtension]
   _suggest: Suggest_Product_Input
@@ -995281,6 +995637,12 @@ input Suggest_Product_Input {
 
   """StProdUn/21821"""
   defaultProductionUnit: Boolean
+
+  """PurcUnRt/22424"""
+  quantityPerPurchaseUnit: Boolean
+
+  """ProdUnRt/22425"""
+  quantityPerProductionUnit: Boolean
 }
 
 """Result object for table "Struct" (119) mutations."""
@@ -995599,6 +995961,9 @@ input Structure_Insert_Input {
 
   """CorpCompNo/20765"""
   corporateCompanyNo: Long
+
+  """[M] -/22349"""
+  memo: String
 
   """List of extension column values"""
   extensions: [InputValueExtension]
@@ -996048,6 +996413,9 @@ input Structure_Input {
   """CorpCompNo/20765"""
   corporateCompanyNo: Long
 
+  """[M] -/22349"""
+  memo: String
+
   """List of extension column values"""
   extensions: [InputValueExtension]
 }
@@ -996242,6 +996610,9 @@ input DeliveryAlternative_Insert_Input {
 
   """MemoNo/19234"""
   memoNo: Int
+
+  """[M] -/22350"""
+  memo: String
 
   """List of extension column values"""
   extensions: [InputValueExtension]
@@ -996546,6 +996917,9 @@ input DeliveryAlternative_Input {
 
   """MemoNo/19234"""
   memoNo: Int
+
+  """[M] -/22350"""
+  memo: String
 
   """List of extension column values"""
   extensions: [InputValueExtension]
@@ -998109,6 +998483,9 @@ input ProductCategory_Input {
 
   """MemoNo/19235"""
   memoNo: Int
+
+  """[M] -/22351"""
+  memo: String
 
   """List of extension column values"""
   extensions: [InputValueExtension]
@@ -1000027,6 +1000404,9 @@ input StockBalance_Input {
   """MemoNo/19236"""
   memoNo: Int
 
+  """[M] -/22352"""
+  memo: String
+
   """List of extension column values"""
   extensions: [InputValueExtension]
 }
@@ -1000170,6 +1000550,9 @@ input Shipment_Input {
 
   """[S(8)] DdsVerNo/21818"""
   ddsVerificationNumber: String
+
+  """[M] -/22353"""
+  memo: String
 
   """List of extension column values"""
   extensions: [InputValueExtension]
@@ -1000941,6 +1001324,9 @@ input Order_Input {
 
   """CorpCompNo/20767"""
   corporateCompanyNo: Long
+
+  """[M] -/22354"""
+  memo: String
 
   """List of extension column values"""
   extensions: [InputValueExtension]
@@ -1002376,6 +1002762,9 @@ input OrderLine_Insert_Input {
 
   """ProdAltNo/22075"""
   productAlternativeNo: Int
+
+  """[M] -/22355"""
+  memo: String
 
   """List of extension column values"""
   extensions: [InputValueExtension]
@@ -1004104,6 +1004493,9 @@ input OrderLine_Input {
   """ProdAltNo/22075"""
   productAlternativeNo: Int
 
+  """[M] -/22355"""
+  memo: String
+
   """List of extension column values"""
   extensions: [InputValueExtension]
 }
@@ -1005175,6 +1005567,9 @@ input ProductTransaction_Input {
   """CorpCompNo/20769"""
   corporateCompanyNo: Long
 
+  """[M] -/22356"""
+  memo: String
+
   """List of extension column values"""
   extensions: [InputValueExtension]
 }
@@ -1005315,6 +1005710,9 @@ input ProductTransaction2_Input {
 
   """CorpCompNo/20770"""
   corporateCompanyNo: Long
+
+  """[M] -/22357"""
+  memo: String
 
   """List of extension column values"""
   extensions: [InputValueExtension]
@@ -1006230,6 +1006628,9 @@ input BudgetLine_Insert_Input {
   """CorpCompNo/20773"""
   corporateCompanyNo: Long
 
+  """[M] -/22360"""
+  memo: String
+
   """List of extension column values"""
   extensions: [InputValueExtension]
   _suggest: Suggest_BudgetLine_Input
@@ -1006500,6 +1006901,9 @@ input BudgetLine_Input {
 
   """CorpCompNo/20773"""
   corporateCompanyNo: Long
+
+  """[M] -/22360"""
+  memo: String
 
   """List of extension column values"""
   extensions: [InputValueExtension]
@@ -1007404,6 +1007808,9 @@ input Voucher_Insert_Input {
 
   """IcPstAltNo/22100"""
   intercompanyPostingAlternativeNo: Int
+
+  """[M] -/22361"""
+  memo: String
 
   """List of extension column values"""
   extensions: [InputValueExtension]
@@ -1008408,6 +1008815,9 @@ input Voucher_Input {
   """IcPstAltNo/22100"""
   intercompanyPostingAlternativeNo: Int
 
+  """[M] -/22361"""
+  memo: String
+
   """List of extension column values"""
   extensions: [InputValueExtension]
 }
@@ -1008627,6 +1009037,9 @@ input UpdatedVoucher_Input {
 
   """CorpCompNo/20777"""
   corporateCompanyNo: Long
+
+  """[M] -/22362"""
+  memo: String
 
   """List of extension column values"""
   extensions: [InputValueExtension]
@@ -1008996,6 +1009409,9 @@ input TaskJournal_Input {
 
   """MemoNo/19247"""
   memoNo: Int
+
+  """[M] -/22363"""
+  memo: String
 
   """List of extension column values"""
   extensions: [InputValueExtension]
@@ -1010842,6 +1011258,9 @@ input CompanyInformation_Input {
 
   """[S(60)] SysAppUsr/19729"""
   systemApprovalUser: String
+
+  """[M] -/22364"""
+  memo: String
 
   """List of extension column values"""
   extensions: [InputValueExtension]
@@ -1015218,6 +1015637,9 @@ input FreeInformation1_Input {
   """CorpCompNo/20780"""
   corporateCompanyNo: Long
 
+  """[M] -/22365"""
+  memo: String
+
   """List of extension column values"""
   extensions: [InputValueExtension]
   _suggest: Suggest_FreeInformation1_Input
@@ -1016002,6 +1016424,9 @@ input FreeInformation2_Input {
   """CorpCompNo/20781"""
   corporateCompanyNo: Long
 
+  """[M] -/22366"""
+  memo: String
+
   """List of extension column values"""
   extensions: [InputValueExtension]
   _suggest: Suggest_FreeInformation2_Input
@@ -1016785,6 +1017210,9 @@ input FreeInformation3_Input {
 
   """CorpCompNo/20782"""
   corporateCompanyNo: Long
+
+  """[M] -/22367"""
+  memo: String
 
   """List of extension column values"""
   extensions: [InputValueExtension]
@@ -1033168,6 +1033596,12 @@ input Product_BreakBy {
 
   """StProdUn/21821"""
   defaultProductionUnit: Boolean
+
+  """PurcUnRt/22424"""
+  quantityPerPurchaseUnit: Boolean
+
+  """ProdUnRt/22425"""
+  quantityPerProductionUnit: Boolean
 }
 
 type StockBalanceReports {
@@ -1052983,7 +1053417,7 @@ type PartialCommonTableProcessings {
   ): PartialCommonTableProcessings_DeactivatePartialCommonTable
 
   """
-  2100***Removes the partial common table and brings back your company's table exactly as it was before the master table configuration was applied
+  Removes the partial common table and brings back your company's table exactly as it was before the master table configuration was applied
   """
   restorePartialCommonTableFromBackup(
     """An object that defines the filter for the processing"""
