@@ -38669,6 +38669,9 @@ enum AssociateProcessing2Domain {
 
   """Dec=64, Hex=40"""
   ExcludeEUGoodsStatNoWhenInvoicing
+
+  """Dec=128, Hex=80"""
+  AddBreakLinesOnlyInXmlOutput
 }
 
 """Domain Supplier options 2"""
@@ -55441,7 +55444,7 @@ input CorporateCompany_CorporateCompanyProcessing_CorporateCompanyProcessingDoma
   _is_off: CorporateCompanyProcessingDomain
 }
 
-"""Domain 2100***Corporate company processing"""
+"""Domain Corporate company processing"""
 enum CorporateCompanyProcessingDomain {
   """Dec=1, Hex=1"""
   DoNotUpdateIntercompanyPostingsAutomatically
@@ -286758,6 +286761,9 @@ enum OrderDocumentLineProcessingDomain {
 
   """Dec=128, Hex=80"""
   NotPrinted
+
+  """Dec=256, Hex=100"""
+  ItemPropertyDescription
 }
 
 """Domain Order doc. line type"""
@@ -676330,7 +676336,7 @@ input PartialCommonTableMasterTableDefinition_PartialCommonTableMasterTableDefin
   _is_off: PartialCommonTableMasterTableDefinitionFlagsDomain
 }
 
-"""Domain 2100***Partial common table master table definition flags"""
+"""Domain Partial common table master table definition flags"""
 enum PartialCommonTableMasterTableDefinitionFlagsDomain {
   """Dec=1, Hex=1"""
   KeyFilterOnly
@@ -1036496,6 +1036502,7 @@ input VoucherProcessings_CreateRule_Parameters {
   description: String
   priority: Int
   supplierNo: Int
+  supplierContractNo: Int
   countryNo: Int
   text: String
   textProcessing: Int
@@ -1036595,6 +1036602,12 @@ type UpdatedBatchProcessings {
     """An object that defines the filter for the processing"""
     filter: FilterExpression_UpdatedBatch
   ): UpdatedBatchProcessings_PostToCorporateCompany
+
+  """"""
+  attachInvoicesToForwardBillingOrders(
+    """An object that defines the filter for the processing"""
+    filter: FilterExpression_UpdatedBatch
+  ): UpdatedBatchProcessings_AttachInvoicesToForwardBillingOrders
 }
 
 type UpdatedBatchProcessings_CreateNewBatch {
@@ -1036657,6 +1036670,10 @@ input UpdatedBatchProcessings_ViewDocuments_Parameters {
 }
 
 type UpdatedBatchProcessings_PostToCorporateCompany {
+  succeeded: Boolean
+}
+
+type UpdatedBatchProcessings_AttachInvoicesToForwardBillingOrders {
   succeeded: Boolean
 }
 
@@ -1038735,7 +1038752,7 @@ type IncomingAccountingDocumentProcessings {
     args: IncomingAccountingDocumentProcessings_CreateSupplierContract_Parameters
   ): IncomingAccountingDocumentProcessings_CreateSupplierContract
 
-  """2100***Assigns the matching supplier contract to each selected invoice"""
+  """Assigns the matching supplier contract to each selected invoice"""
   assignSupplierContract(
     """An object that defines the filter for the processing"""
     filter: FilterExpression_IncomingAccountingDocument
@@ -1060430,7 +1060447,7 @@ type SystemInformationProcessings {
   ): SystemInformationProcessings_AIPermission
 
   """
-  2100***Copies the memos of every company to the system memo table and makes the rows that use them refer to the copies
+  Copies the memos from each company to the system memo table, and creates references to the copies from the rows that use them
   """
   migrateMemosToSystemMemoStore(
     """An object that defines the filter for the processing"""
@@ -1060604,6 +1060621,7 @@ type SystemInformationProcessings_MigrateMemosToSystemMemoStore {
   rowsSkipped: Int
   partialCommonTablesSkipped: Int
   memoTables: Int
+  rowsWhoseTextChanges: String
 }
 
 """Domain """
@@ -1061498,7 +1061516,7 @@ type ClientPendingSyncInformationProcessings_DistributeToClients {
 }
 
 type IntercompanyPostingAlternativeLineProcessings {
-  """2100***Validate selected lines against their corporate companies"""
+  """Validate selected lines against their corporate companies"""
   validate(
     """An object that defines the filter for the processing"""
     filter: FilterExpression_IntercompanyPostingAlternativeLine
