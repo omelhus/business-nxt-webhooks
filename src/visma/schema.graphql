@@ -87306,6 +87306,9 @@ input OrderLine_GroupByType {
   """[M] -/22404"""
   hasMemo: GroupingKind
 
+  """[M] -/22492"""
+  markupPercent: GroupingKind
+
   """ChDt/3029 + ChTmms/14522 (datetime value)"""
   changedDateTime: GroupingKind
 
@@ -406857,6 +406860,9 @@ type OrderLine {
   """[M] -/22404"""
   hasMemo: Byte
 
+  """[M] -/22492"""
+  markupPercent: Decimal
+
   """ChDt/3029 + ChTmms/14522 (datetime value)"""
   changedDateTime: DateTime
 
@@ -410013,6 +410019,9 @@ type OrderLineConnectionAggregate {
   """[M] -/22404"""
   hasMemo: Byte
 
+  """[M] -/22492"""
+  markupPercent: Decimal
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -411087,6 +411096,9 @@ type OrderLine_CountConnectionAggregate {
   """[M] -/22404"""
   hasMemo: Int
 
+  """[M] -/22492"""
+  markupPercent: Int
+
   """Extension columns for aggregates"""
   extensions: AggregateExtension
 }
@@ -412112,6 +412124,9 @@ type OrderLineWithDateTimeConnectionAggregate {
 
   """[M] -/22404"""
   hasMemo: Byte
+
+  """[M] -/22492"""
+  markupPercent: Decimal
 
   """Extension columns for aggregates"""
   extensions: AggregateExtension
@@ -578159,6 +578174,9 @@ enum ForwardBillingEventDomain {
 
   """Dec=4, Hex=4"""
   Reversed
+
+  """Dec=5, Hex=5"""
+  OrderLineDeletedInvoiced
 }
 
 """
@@ -681827,6 +681845,12 @@ enum MasterKeyDomain {
 
   """Dec=43, Hex=2B"""
   ImportTemplateStatus
+
+  """Dec=44, Hex=2C"""
+  MemoStoreFlipped
+
+  """Dec=45, Hex=2D"""
+  MemoMigrationCompleted
 }
 
 """
@@ -838072,6 +838096,9 @@ type OrderLineDistinct {
 
   """[M] -/22404"""
   hasMemo: [Byte]
+
+  """[M] -/22492"""
+  markupPercent: [Decimal]
 }
 
 """
@@ -1060653,6 +1060680,9 @@ input SystemInformationProcessings_MigrateMemosToSystemMemoStore_Parameters {
   actionAsEnum: MemoMigrationActionDomain
   batchSize: Int
   position: String
+  companyNo: Int
+  fromThisStore: Byte
+  restorePointUtc: DateTime
 }
 
 """Domain """
@@ -1060665,6 +1060695,9 @@ enum MemoMigrationActionDomain {
 
   """Dec=2, Hex=2"""
   Rollback
+
+  """Dec=3, Hex=3"""
+  MigrateCompany
 }
 
 type EftInformationProcessings {
