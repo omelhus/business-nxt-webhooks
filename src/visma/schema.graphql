@@ -1026926,7 +1026926,7 @@ type AssociateProcessings {
     args: AssociateProcessings_DeleteCustomerSupplierData_Parameters
   ): AssociateProcessings_DeleteCustomerSupplierData
 
-  """Update company address information directly from Visma Bizweb"""
+  """Update company address information directly from Bizweb"""
   updateDirectlyFromVismaBizweb(
     """An object that defines the filter for the processing"""
     filter: FilterExpression_Associate
@@ -1026938,9 +1026938,7 @@ type AssociateProcessings {
     filter: FilterExpression_Associate
   ): AssociateProcessings_VismaBizweb
 
-  """
-  Adds Visma Document Center users from Visma User Directory as employees
-  """
+  """Adds Document Center users from Visma User Directory as employees"""
   updateVDCEmployeesFromVUD(
     """An object that defines the filter for the processing"""
     filter: FilterExpression_Associate
@@ -1027414,9 +1027412,7 @@ type OpenCustomerEntryProcessings {
     filter: FilterExpression_OpenCustomerEntry
   ): OpenCustomerEntryProcessings_ExemptFromReminder
 
-  """
-  Display payment details for incoming payments imported from Visma.net AutoPay
-  """
+  """Display payment details for incoming payments imported from AutoPay"""
   viewPaymentDetails(
     """An object that defines the filter for the processing"""
     filter: FilterExpression_OpenCustomerEntry
@@ -1027856,9 +1027852,7 @@ type CustomerTransactionProcessings {
     filter: FilterExpression_CustomerTransaction
   ): CustomerTransactionProcessings_DocumentInformation
 
-  """
-  Display payment details for incoming payments imported from Visma.net AutoPay
-  """
+  """Display payment details for incoming payments imported from AutoPay"""
   viewPaymentDetails(
     """An object that defines the filter for the processing"""
     filter: FilterExpression_CustomerTransaction
@@ -1032391,7 +1032385,7 @@ type ProductProcessings {
     filter: FilterExpression_Product
   ): ProductProcessings_DocumentInformation
 
-  """Send product and company information via Visma.net AutoInvoice"""
+  """Send product and company information via AutoInvoice"""
   createProductCatalogue(
     """An object that defines the filter for the processing"""
     filter: FilterExpression_Product
@@ -1032978,9 +1032972,7 @@ type OrderProcessings {
     filter: FilterExpression_Order
   ): OrderProcessings_RejectInvoice
 
-  """
-  Send purchase requests to Visma.net Approval to be handled in the approval flow
-  """
+  """Send purchase requests to Approvals to be handled in the approval flow"""
   sendToApproval(
     """An object that defines the filter for the processing"""
     filter: FilterExpression_Order
@@ -1035991,7 +1035983,7 @@ type BatchProcessings {
     args: BatchProcessings_ViewDocuments_Parameters
   ): BatchProcessings_ViewDocuments
 
-  """Retrieves and updates the latest status from Visma.net Approval"""
+  """Retrieves and updates the latest status from Approvals"""
   fetchApprovalStatus(
     """An object that defines the filter for the processing"""
     filter: FilterExpression_Batch
@@ -1036260,9 +1036252,7 @@ type VoucherProcessings {
     filter: FilterExpression_Voucher
   ): VoucherProcessings_ValidationStatus
 
-  """
-  Display payment details for incoming payments imported from Visma.net AutoPay
-  """
+  """Display payment details for incoming payments imported from AutoPay"""
   viewPaymentDetails(
     """An object that defines the filter for the processing"""
     filter: FilterExpression_Voucher
@@ -1036738,9 +1036728,7 @@ type UpdatedVoucherProcessings {
     filter: FilterExpression_UpdatedVoucher
   ): UpdatedVoucherProcessings_DocumentInformation
 
-  """
-  Display payment details for incoming payments imported from Visma.net AutoPay
-  """
+  """Display payment details for incoming payments imported from AutoPay"""
   viewPaymentDetails(
     """An object that defines the filter for the processing"""
     filter: FilterExpression_UpdatedVoucher
@@ -1038532,7 +1038520,7 @@ type AutoreportArchiveProcessings_RequestStatusUpdateForReport {
 
 type AutopayLogProcessings {
   """
-  Allows download and display of certain file types from Visma.net AutoPay without processing them
+  Allows download and display of certain file types from AutoPay without processing them
   """
   viewEntry(
     """An object that defines the filter for the processing"""
@@ -1038609,7 +1038597,7 @@ type SyncEngineControlInformationProcessings_InitiateDataImport {
 }
 
 type IncomingDocumentProcessings {
-  """Download documents from Visma.net AutoInvoice"""
+  """Download documents from AutoInvoice"""
   downloadIncomingDocument(
     """An object that defines the filter for the processing"""
     filter: FilterExpression_IncomingDocument
@@ -1038692,7 +1038680,7 @@ type IncomingDocumentAttachmentProcessings_UploadToFileService {
 }
 
 type IncomingAccountingDocumentProcessings {
-  """Download documents from Visma.net AutoInvoice"""
+  """Download documents from AutoInvoice"""
   downloadIncomingDocument(
     """An object that defines the filter for the processing"""
     filter: FilterExpression_IncomingAccountingDocument
@@ -1039060,7 +1039048,7 @@ type ApprovalTaskProcessings {
     args: ApprovalTaskProcessings_ProcessApprovalMessage_Parameters
   ): ApprovalTaskProcessings_ProcessApprovalMessage
 
-  """Cancels active request from Visma.net Approval"""
+  """Cancels active requests from Approvals"""
   cancelApproval(
     """An object that defines the filter for the processing"""
     filter: FilterExpression_ApprovalTask
@@ -1039137,7 +1039125,7 @@ type DebtCollectionAgreementProcessings {
     args: DebtCollectionAgreementProcessings_ChangePassword_Parameters
   ): DebtCollectionAgreementProcessings_ChangePassword
 
-  """Transfer the debt collection agreement to Visma AutoCollect"""
+  """Transfer the debt collection agreement to AutoCollect"""
   enableAutoCollect(
     """An object that defines the filter for the processing"""
     filter: FilterExpression_DebtCollectionAgreement
@@ -1039238,7 +1039226,7 @@ type InvoiceResponseProcessings_SetAutoInvoiceStatusCannotTransfer {
 }
 
 type AssociateRoleProcessings {
-  """Synchronises associate roles from Visma.net"""
+  """Synchronises associate roles from the Administration service"""
   synchronizeRoles(
     """An object that defines the filter for the processing"""
     filter: FilterExpression_AssociateRole
@@ -1043044,7 +1043032,6 @@ type OrderReports {
 type OrderReports_InvoicesAndCreditNotes {
   succeeded: Boolean
   documents: [InvoicesAndCreditNotesDocument]
-  items: [OrderReports_InvoicesAndCreditNotes_Items]
 }
 
 type InvoicesAndCreditNotesDocument {
@@ -1043056,12 +1043043,6 @@ type InvoicesAndCreditNotesDocument {
 type InvoicesAndCreditNotesDocumentAttachment {
   name: String
   content: String
-}
-
-type OrderReports_InvoicesAndCreditNotes_Items {
-  documentNo: String
-  batchNo: Int
-  change: Decimal
 }
 
 input OrderReports_InvoicesAndCreditNotes_Parameters {
@@ -1060747,7 +1060728,7 @@ type EftInformationProcessings_PaymentProcessing {
 }
 
 type AddressIntegrationProcessings {
-  """Change password to log on to Visma Bizweb"""
+  """Change password to sign in to Bizweb"""
   changePassword(
     """An object that defines the filter for the processing"""
     filter: FilterExpression_AddressIntegration
@@ -1060859,9 +1060840,7 @@ type CompanyProcessings {
     filter: FilterExpression_Company
   ): CompanyProcessings_EnableAutoInvoice
 
-  """
-  This processing will enable Visma.net AutoPay on all companies selected
-  """
+  """This processing will enable AutoPay for all selected companies"""
   enableAutoPay(
     """An object that defines the filter for the processing"""
     filter: FilterExpression_Company
@@ -1060887,7 +1060866,7 @@ type CompanyProcessings {
     filter: FilterExpression_Company
   ): CompanyProcessings_EnableOrderDocumentStorage
 
-  """Enables Visma.net Approval on all selected companies"""
+  """Enables Approvals for all selected companies"""
   enableApproval(
     """An object that defines the filter for the processing"""
     filter: FilterExpression_Company
